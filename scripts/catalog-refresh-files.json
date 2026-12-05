@@ -1,0 +1,142 @@
+{
+  "public/static/home-refresh/conveyors.webp": {
+    "previous": [],
+    "sha256": "9f3e2e6a29244720cc4d7e086275f220ffbbd701959a794a580288ef3f1b0042"
+  },
+  "public/static/home-refresh/food-products.webp": {
+    "previous": [],
+    "sha256": "05b9b588e5508be66e510524dbe864ba0e237f3fc2715b2c0dfedc4d2a607628"
+  },
+  "public/static/home-refresh/meat-and-fish.webp": {
+    "previous": [],
+    "sha256": "a497fc9d6bfeb4cf8f438ff934b7fd35d62f85bf7b8d2fd74387d31272b3a5ac"
+  },
+  "public/static/home-refresh/nut-processing.webp": {
+    "previous": [],
+    "sha256": "7fd64bb08c05b30e3c5adc67f355d165bb203db8979a2d71cb52ffffe7cf5e1c"
+  },
+  "public/static/home-refresh/outdoor-leisure.webp": {
+    "previous": [],
+    "sha256": "380f8119f20e040e87d6cea523d0b835c3953201edc5224d359adaa790ab07f2"
+  },
+  "public/static/home-refresh/seeds-and-grain.webp": {
+    "previous": [],
+    "sha256": "cce6882e9612254f3f19e7034db66e85529ca7eefd8b4086469059d69548e14d"
+  },
+  "public/static/home-refresh/snail-processing.webp": {
+    "previous": [],
+    "sha256": "bd3e0a7f0f3ad4da4238040ca107fd801441a63a7ecd22faed12b66112d27d9d"
+  },
+  "public/static/home-refresh/waste-sorting.webp": {
+    "previous": [],
+    "sha256": "6b2783efef66856f139dbeb204a33a821abdd0dbdab42745e19881fe7597cfb4"
+  },
+  "src/app/[lng]/catalog/[category]/[berry]/page.js": {
+    "previous": [
+      "2830a99382bd43e894f006212e0bd3bbaecc7b139c8dbc8337db270e58c79316",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "sha256": "fb6002abc04d6a31e20f8da2312caec17567f5ec6226d4102bb8be06c94a1fcf"
+  },
+  "src/app/[lng]/catalog/[category]/page.js": {
+    "previous": [
+      "6b0030dea4c18d78ca078aae42995715b707d56d2be0153c5d5132e7f0bee7cc",
+      "88658454a2809010fc44b9f0b21885b3fab23f97aeee1a6be4281a29e5fa2ab3",
+      "b8706113dd2afda8d600fbc72f5fc94954979b59bcfda0a749c486e3d35cf0e8",
+      "eaa0e817f0f4d227daa47e55a19a3ac5936fc9d2a1cfa05cf2e677f57a41de86"
+    ],
+    "sha256": "1f2ea24285b55f1676ba15255a803bb7887837a130b35600f76d7dd431b79690"
+  },
+  "src/app/components/catalog/CatalogPage.jsx": {
+    "previous": [
+      "3ea9ee24ef4bc5f534a990a9cf01d2609788c31937f87f8a579278f04cfb5045",
+      "92b233b489d949454fd746055108e8f4faac96eb4d0bc7c16796977d6dddb76b",
+      "c731ab16ad3c99f6291887b55570671377f9d3ddf37755511d161b5786d068e0"
+    ],
+    "sha256": "9ddba6922ee7a132172a45041284c7c004bb27e5115d5368125fe39a4bfc3eb1"
+  },
+  "src/app/components/catalog/EquipmentCollectionPage.jsx": {
+    "previous": [],
+    "sha256": "bbca4b53afd65d45a505d7add7baa028fe62c3af7a932573234214792ac0f5ae"
+  },
+  "src/app/components/catalog/berries/BerryCategoryPage.jsx": {
+    "previous": [
+      "d7307190b2be741a2648beb3e0b902544c3bf9061da90718f6843028fb9ea032"
+    ],
+    "sha256": "c77366cb952f1142a7514117287249e0dd640d818b6e9647f4806f0d0c81b2c9"
+  },
+  "src/app/components/catalog/berries/BerryContactForm.jsx": {
+    "previous": [
+      "d1cd1c3f83b9ada08e789862877a0f5bb35800e3e1bd65c82457a007fbad0473"
+    ],
+    "sha256": "73adc3681177b1dd2ebdfedc0dc302bff1412998f78ecab1dfa5716c576e0016"
+  },
+  "src/app/components/catalog/berries/berryCategory.module.css": {
+    "previous": [
+      "b169ba9138fda9b4ca100e02f813e5e75020728ab51cb08e67419b2121d7b313"
+    ],
+    "sha256": "c9a63da85ed3d7db39f9c08d7221c692ddd0d071c9f87d467d1edc4dcf59cdda"
+  },
+  "src/app/components/catalog/equipmentCollectionCopy.js": {
+    "previous": [],
+    "sha256": "c5feede5997615f879c75ed784322fdb16c87165e02c1c5a6549d5f527c12f8a"
+  },
+  "src/app/components/contact/contact.module.css": {
+    "previous": [
+      "3c8e60487d605eb64090d955b98a619bd84e220b9a2afc8e187f7f55ef4476dc",
+      "e7a530faca46be27d545047f90f09ac9685779de6e6d720d89703e30c688b707"
+    ],
+    "sha256": "0b2b442a5ef3b2660180d4d76ca8058133225e6d72257885de37eaa66211d8ec"
+  },
+  "src/app/components/main/homeRefresh/EquipmentCategories.jsx": {
+    "previous": [
+      "77b4a5d47457f78c1d3eccea72e31d492236a55b6884dc139c0e999e3f444b40",
+      "ca7343258dda8eb9ddfb61a620c0f07496d515cea3946d53803501a9584a6a30"
+    ],
+    "sha256": "27825881b32eddd4384215509b291a2a684746bc4f5747db281105146150828f"
+  },
+  "src/app/components/main/homeRefresh/equipmentData.js": {
+    "previous": [
+      "5b10be5048cc2d4f19ef899412555252a93b959fa841f6d25828867dd3394a2a",
+      "c0e3ba868f98d40b1324d674cf7c7a8b1d531abc3e691bd77c22a5668e7a68cd",
+      "ebc3859dbc891a6482af397d073d054cfee6452fabc9ddcd4da35adb27d697ea"
+    ],
+    "sha256": "d4fc2dfb75ff8fde3639781a799e9dbe446c3cecc34c688ca799ae9523cbb5af"
+  },
+  "src/app/components/main/homeRefresh/homeCopy.js": {
+    "previous": [
+      "03860dcaf7dc4f328d3ca7726ef272106d76dfbfcd295e461fce4ef0b77dd61f",
+      "f3cd9deff57bbd01a199e90ef37f997197afa5c7e012651975ce6e27c92418ac"
+    ],
+    "sha256": "0b44af3b0bf11f4013498ef34e00206360a815ea3871c7769e9c1c34c1ddc0de"
+  },
+  "src/app/components/standartComponents/header.jsx": {
+    "previous": [
+      "62a186e205287418961b137b61356190712627b487ee43833cc6e96ae8312974",
+      "72024200019323d87fd7f4fda2a27fd13770bd18bd39c1462fe46cf5b6a96eb0",
+      "cca129f8e94891573254053eec7ad4486de7c49220086f8a3553d6aeaed7593a"
+    ],
+    "sha256": "63e6c694449132854e64116e7330d65de17ad56af00c2b88f67e03d0d38c41a5"
+  },
+  "src/app/components/standartComponents/standart.module.css": {
+    "previous": [
+      "bd8e9dc1bc7da6d7411711538f39ac5094a2b33074f1495dc87d673920632aa4",
+      "f0c5b5c87d961c8535f25ea8260c9d1ad116bb765953a3bedbc1170c3f9d37de"
+    ],
+    "sha256": "f63016403709e20100fd2123fbd8bf5a8b6c11945a2614249fdea340996606db"
+  },
+  "src/lib/berryCatalog.js": {
+    "previous": [
+      "cdeacbb7d2299b3b8cffba11ee2798bf9dff143765ad25510158789c9c7db675"
+    ],
+    "sha256": "0ff105064317189596519cf91d7ba3017b1a1ad30c49f80bd4fd623279f3ae07"
+  },
+  "src/lib/sitemap.js": {
+    "previous": [
+      "765d07aa247e1c71d67312278ae7da7a9cf4dd514e046714e55837607b2cb6f9",
+      "905bc0be712a6ec6ee0b64f21e4bae5a2f8c15e417b2300f4734c2c254610f7f",
+      "db758e6fd629f0388591514401f2bd464f6efe997ad77adc96b4612c81e02165"
+    ],
+    "sha256": "4bef00d6a9e8a218b1cae0f138fa49637b9b2450113be6279e01098cd11e7584"
+  }
+}

@@ -9,7 +9,7 @@
   color-scheme: light;
 }
 
-.container { width: calc(100% - 2 * var(--contact-gutter)); margin-inline: auto; padding-bottom: clamp(3rem, 5vw, 5rem); }
+.container { width: 100%; max-width: 100vw; margin-inline: auto; padding-inline: var(--contact-gutter); padding-bottom: clamp(3rem, 5vw, 5rem); }
 .container :focus-visible { outline: 2px solid #456f97; outline-offset: 4px; }
 .breadcrumbs { padding-top: 1.4rem; color: var(--contact-muted); font-size: .82rem; line-height: 1.5; }
 .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; }
@@ -52,7 +52,7 @@
 
 .teamSection { padding-top: clamp(2.8rem, 4.5vw, 4.5rem); }
 .sectionTitle { margin-bottom: 1.4rem; font-size: clamp(1.65rem, 2.7vw, 2.6rem); line-height: 1.18; letter-spacing: -.04em; }
-.directorCard { display: grid; grid-template-columns: 8rem minmax(0, 1fr) minmax(13rem, .65fr); align-items: center; gap: clamp(1rem, 2vw, 2rem); padding: clamp(1rem, 2vw, 1.8rem); border: 1px solid var(--contact-line); border-radius: .85rem; background: #fff; }
+.directorCard { display: grid; grid-template-columns: 8rem minmax(0, 1fr) minmax(13rem, .65fr); align-items: center; gap: clamp(1rem, 2vw, 2rem); min-width: 0; padding: clamp(1rem, 2vw, 1.8rem); border: 1px solid var(--contact-line); border-radius: .85rem; background: #fff; }
 .portrait { width: 100%; height: 9rem; object-fit: cover; object-position: 86% center; border-radius: .6rem; }
 .directorCopy { min-width: 0; }
 .role { color: var(--contact-muted); font-size: .83rem; line-height: 1.5; overflow-wrap: anywhere; }
@@ -61,11 +61,11 @@
 .personCard { display: flex; flex-direction: column; min-width: 0; padding: clamp(1.1rem, 1.8vw, 1.7rem); border: 1px solid var(--contact-line); border-radius: .85rem; background: #fff; }
 .personCard .role { min-height: 3em; }
 .personCard h3 { margin-block: .6rem 1.25rem; font-size: clamp(1.05rem, 1.35vw, 1.2rem); line-height: 1.4; letter-spacing: -.02em; overflow-wrap: anywhere; }
-.personLinks { display: grid; gap: .3rem; min-width: 0; }
+.personLinks { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; min-width: 0; }
 .personCard .personLinks { margin-top: auto; padding-top: .85rem; border-top: 1px solid #e6ecf2; }
-.personLinks a { display: flex; align-items: center; gap: .55rem; min-height: 2.5rem; color: #254764; font-size: .86rem; line-height: 1.5; }
+.personLinks a { display: flex; align-items: center; gap: .55rem; min-width: 0; min-height: 2.5rem; color: #254764; font-size: .86rem; line-height: 1.5; }
 .personLinks svg { flex: 0 0 1rem; width: 1rem; height: 1rem; color: #607e98; }
-.personLinks span { min-width: 0; overflow-wrap: anywhere; }
+.personLinks span { min-width: 0; overflow-wrap: break-word; overflow-wrap: anywhere; }
 .personLinks a:hover { color: #0a1725; text-decoration: underline; text-underline-offset: .2em; }
 
 @media (max-width: 1150px) {
@@ -88,7 +88,8 @@
   .mapHeading { padding: 1rem; }
   .mapArea { min-height: 20rem; }
   .teamGrid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+  .personCard { padding: clamp(.9rem, 4vw, 1.1rem); }
   .personCard .role { min-height: 0; }
-  .personCard h3 { font-size: 1.15rem; }
+  .personCard h3 { font-size: clamp(1.05rem, 4.4vw, 1.15rem); }
   .personLinks a { font-size: .91rem; min-height: 2.75rem; }
 }

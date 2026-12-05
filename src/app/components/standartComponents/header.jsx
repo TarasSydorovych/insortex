@@ -9,26 +9,35 @@ import LanguageSelectorPl from "./lenguageSelector/languageSelectorPl";
 import LanguageSelectorUa from "./lenguageSelector/languageSelectorUa";
 import newLogoIns from "../../img/logoInsortexNew-Clor.png";
 import Navigations from "./navigations";
+import whiteLogoIns from "../../img/logoInsortexNewWhite.png";
 import NavigationsRu from "./navigationsRu";
 import NavigationsEn from "./navigationsEn";
 import NavigationsPl from "./navigationsPl";
-const Header = ({ t, lng }) => {
+const Header = ({ t, lng, enhanced = false, languagePaths }) => {
+  const refreshed = process.env.INSORTEX_HOME_DESIGN !== "classic";
+  const headerClassName = [
+    css.allHeaderWrap,
+    refreshed && css.corporateHeader,
+    enhanced && css.homeHeader,
+  ].filter(Boolean).join(" ");
+
   return (
-    <header className={css.allHeaderWrap}>
+    <header className={headerClassName}>
       <div className={css.firtInHeader}>
         <div className={css.withYelowBlock}>
           <p className={css.slogan}>{t("sloganInHeader")}</p>
         </div>
         <div className={css.yelowBlockTop}>
           <p className={css.freeConsultation}>
-            {t("freeConsultation")}:{" "}
-            <a className={css.aInFreeCons} href="tel:+30675571375">
-              +38(067) 577 13 75
+            <span>{t("freeConsultation")}:</span>{" "}
+            <a className={css.aInFreeCons} href="tel:+380675771375">
+              +38 (067) 577 13 75
             </a>
           </p>
           <div className={css.wrapIconsInHeader}>
             <a
               href="https://www.instagram.com/insortex.ua/"
+              aria-label="Instagram"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -36,6 +45,7 @@ const Header = ({ t, lng }) => {
             </a>
             <a
               href="https://www.facebook.com/insortexcom"
+              aria-label="Facebook"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -43,6 +53,7 @@ const Header = ({ t, lng }) => {
             </a>
             <a
               href="https://www.youtube.com/@Insortexagro"
+              aria-label="YouTube"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -58,7 +69,7 @@ const Header = ({ t, lng }) => {
           <strong className={css.textStrongLogo}>INSORTEX</strong>
         </div> */}
         <Link href={"/"}>
-          <Image src={newLogoIns} alt="Insortex Logo" className={css.logo} />
+          <Image src={refreshed ? whiteLogoIns : newLogoIns} alt="Insortex Logo" className={css.logo} />
         </Link>
         {/* <nav className={css.navWrap}>
           <ul className={css.ulNavigation}>
@@ -71,17 +82,17 @@ const Header = ({ t, lng }) => {
           </ul>
         </nav> */}
         <nav className={css.navWrap}>
-          {lng === "ua" && <Navigations />}
+          {lng === "ua" && <Navigations refreshed={refreshed} />}
           {lng === "ru" && <NavigationsRu />}
           {lng === "en" && <NavigationsEn />}
           {lng === "pl" && <NavigationsPl />}
         </nav>
         <div className={css.lanSelectorWrapAll}>
           {" "}
-          {lng === "ua" && <LanguageSelectorUa />}
-          {lng === "ru" && <LanguageSelectorRu />}
-          {lng === "en" && <LanguageSelectorEn />}
-          {lng === "pl" && <LanguageSelectorPl />}
+          {lng === "ua" && <LanguageSelectorUa paths={languagePaths} enhanced={enhanced} />}
+          {lng === "ru" && <LanguageSelectorRu paths={languagePaths} />}
+          {lng === "en" && <LanguageSelectorEn paths={languagePaths} />}
+          {lng === "pl" && <LanguageSelectorPl paths={languagePaths} />}
         </div>
       </div>
     </header>

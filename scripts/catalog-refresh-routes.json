@@ -1,0 +1,324 @@
+[
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-pererobky-yahid",
+      "en": "/en/catalog/berry-processing-equipment",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-owocow-jagodowych",
+      "ru": "/ru/catalog/oborudovanie-dlya-pererabotki-yagod"
+    },
+    "children": [
+      {
+        "ua": "/ua/catalog/obladnannya-dlya-pererobky-yahid/malyna",
+        "en": "/en/catalog/berry-processing-equipment/raspberries",
+        "pl": "/pl/catalog/maszyny-do-przetworstwa-owocow-jagodowych/maliny",
+        "ru": "/ru/catalog/oborudovanie-dlya-pererabotki-yagod/malina"
+      },
+      {
+        "ua": "/ua/catalog/obladnannya-dlya-pererobky-yahid/lokhyna",
+        "en": "/en/catalog/berry-processing-equipment/blueberries",
+        "pl": "/pl/catalog/maszyny-do-przetworstwa-owocow-jagodowych/borowki-amerykanskie",
+        "ru": "/ru/catalog/oborudovanie-dlya-pererabotki-yagod/golubika"
+      },
+      {
+        "ua": "/ua/catalog/obladnannya-dlya-pererobky-yahid/oblipykha",
+        "en": "/en/catalog/berry-processing-equipment/sea-buckthorn",
+        "pl": "/pl/catalog/maszyny-do-przetworstwa-owocow-jagodowych/rokitnik",
+        "ru": "/ru/catalog/oborudovanie-dlya-pererabotki-yagod/oblepikha"
+      },
+      {
+        "ua": "/ua/catalog/obladnannya-dlya-pererobky-yahid/buzyna-chornytsya-zhuravlyna",
+        "en": "/en/catalog/berry-processing-equipment/elderberries-bilberries-cranberries",
+        "pl": "/pl/catalog/maszyny-do-przetworstwa-owocow-jagodowych/czarny-bez-jagody-zurawina",
+        "ru": "/ru/catalog/oborudovanie-dlya-pererabotki-yagod/buzina-chernika-klyukva"
+      },
+      {
+        "ua": "/ua/catalog/obladnannya-dlya-pererobky-yahid/polunytsya",
+        "en": "/en/catalog/berry-processing-equipment/strawberries",
+        "pl": "/pl/catalog/maszyny-do-przetworstwa-owocow-jagodowych/truskawki",
+        "ru": "/ru/catalog/oborudovanie-dlya-pererabotki-yagod/klubnika"
+      },
+      {
+        "ua": "/ua/catalog/obladnannya-dlya-pererobky-yahid/vyshnya",
+        "en": "/en/catalog/berry-processing-equipment/sour-cherries",
+        "pl": "/pl/catalog/maszyny-do-przetworstwa-owocow-jagodowych/wisnie",
+        "ru": "/ru/catalog/oborudovanie-dlya-pererabotki-yagod/vishnya"
+      }
+    ],
+    "index": true,
+    "parent": true
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-pererobky-yahid/malyna",
+      "en": "/en/catalog/berry-processing-equipment/raspberries",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-owocow-jagodowych/maliny",
+      "ru": "/ru/catalog/oborudovanie-dlya-pererabotki-yagod/malina"
+    },
+    "children": [],
+    "index": true,
+    "parent": false
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-pererobky-yahid/lokhyna",
+      "en": "/en/catalog/berry-processing-equipment/blueberries",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-owocow-jagodowych/borowki-amerykanskie",
+      "ru": "/ru/catalog/oborudovanie-dlya-pererabotki-yagod/golubika"
+    },
+    "children": [],
+    "index": true,
+    "parent": false
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-pererobky-yahid/oblipykha",
+      "en": "/en/catalog/berry-processing-equipment/sea-buckthorn",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-owocow-jagodowych/rokitnik",
+      "ru": "/ru/catalog/oborudovanie-dlya-pererabotki-yagod/oblepikha"
+    },
+    "children": [],
+    "index": true,
+    "parent": false
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-pererobky-yahid/buzyna-chornytsya-zhuravlyna",
+      "en": "/en/catalog/berry-processing-equipment/elderberries-bilberries-cranberries",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-owocow-jagodowych/czarny-bez-jagody-zurawina",
+      "ru": "/ru/catalog/oborudovanie-dlya-pererabotki-yagod/buzina-chernika-klyukva"
+    },
+    "children": [],
+    "index": true,
+    "parent": false
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-pererobky-yahid/polunytsya",
+      "en": "/en/catalog/berry-processing-equipment/strawberries",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-owocow-jagodowych/truskawki",
+      "ru": "/ru/catalog/oborudovanie-dlya-pererabotki-yagod/klubnika"
+    },
+    "children": [],
+    "index": true,
+    "parent": false
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-pererobky-yahid/vyshnya",
+      "en": "/en/catalog/berry-processing-equipment/sour-cherries",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-owocow-jagodowych/wisnie",
+      "ru": "/ru/catalog/oborudovanie-dlya-pererabotki-yagod/vishnya"
+    },
+    "children": [],
+    "index": true,
+    "parent": false
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-ovochiv-ta-hrybiv",
+      "en": "/en/catalog/vegetable-and-mushroom-processing-equipment",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-warzyw-i-grzybow",
+      "ru": "/ru/catalog/oborudovanie-dlya-ovoshchey-i-gribov"
+    },
+    "children": [
+      {
+        "ua": "/ua/catalog/obladnannya-dlya-ovochiv-ta-hrybiv/ovochi",
+        "en": "/en/catalog/vegetable-and-mushroom-processing-equipment/vegetables",
+        "pl": "/pl/catalog/maszyny-do-przetworstwa-warzyw-i-grzybow/warzywa",
+        "ru": "/ru/catalog/oborudovanie-dlya-ovoshchey-i-gribov/ovoshchi"
+      },
+      {
+        "ua": "/ua/catalog/obladnannya-dlya-ovochiv-ta-hrybiv/hryby",
+        "en": "/en/catalog/vegetable-and-mushroom-processing-equipment/mushrooms",
+        "pl": "/pl/catalog/maszyny-do-przetworstwa-warzyw-i-grzybow/grzyby",
+        "ru": "/ru/catalog/oborudovanie-dlya-ovoshchey-i-gribov/griby"
+      }
+    ],
+    "index": true,
+    "parent": true
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-ovochiv-ta-hrybiv/ovochi",
+      "en": "/en/catalog/vegetable-and-mushroom-processing-equipment/vegetables",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-warzyw-i-grzybow/warzywa",
+      "ru": "/ru/catalog/oborudovanie-dlya-ovoshchey-i-gribov/ovoshchi"
+    },
+    "children": [],
+    "index": true,
+    "parent": false
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-ovochiv-ta-hrybiv/hryby",
+      "en": "/en/catalog/vegetable-and-mushroom-processing-equipment/mushrooms",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-warzyw-i-grzybow/grzyby",
+      "ru": "/ru/catalog/oborudovanie-dlya-ovoshchey-i-gribov/griby"
+    },
+    "children": [],
+    "index": true,
+    "parent": false
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-fruktiv",
+      "en": "/en/catalog/fruit-processing-equipment",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-owocow",
+      "ru": "/ru/catalog/oborudovanie-dlya-fruktov"
+    },
+    "children": [],
+    "index": true,
+    "parent": true
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-kharchovykh-produktiv",
+      "en": "/en/catalog/food-processing-equipment",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-zywnosci",
+      "ru": "/ru/catalog/oborudovanie-dlya-pishchevykh-produktov"
+    },
+    "children": [
+      {
+        "ua": "/ua/catalog/obladnannya-dlya-kharchovykh-produktiv/spetsiyi",
+        "en": "/en/catalog/food-processing-equipment/spices",
+        "pl": "/pl/catalog/maszyny-do-przetworstwa-zywnosci/przyprawy",
+        "ru": "/ru/catalog/oborudovanie-dlya-pishchevykh-produktov/spetsii"
+      },
+      {
+        "ua": "/ua/catalog/obladnannya-dlya-kharchovykh-produktiv/molochna-produktsiya",
+        "en": "/en/catalog/food-processing-equipment/dairy",
+        "pl": "/pl/catalog/maszyny-do-przetworstwa-zywnosci/nabial",
+        "ru": "/ru/catalog/oborudovanie-dlya-pishchevykh-produktov/molochnaya-produktsiya"
+      },
+      {
+        "ua": "/ua/catalog/obladnannya-dlya-kharchovykh-produktiv/vyrobnytstvo-khliba",
+        "en": "/en/catalog/food-processing-equipment/bakery",
+        "pl": "/pl/catalog/maszyny-do-przetworstwa-zywnosci/piekarnictwo",
+        "ru": "/ru/catalog/oborudovanie-dlya-pishchevykh-produktov/proizvodstvo-khleba"
+      }
+    ],
+    "index": true,
+    "parent": true
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-kharchovykh-produktiv/spetsiyi",
+      "en": "/en/catalog/food-processing-equipment/spices",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-zywnosci/przyprawy",
+      "ru": "/ru/catalog/oborudovanie-dlya-pishchevykh-produktov/spetsii"
+    },
+    "children": [],
+    "index": true,
+    "parent": false
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-kharchovykh-produktiv/molochna-produktsiya",
+      "en": "/en/catalog/food-processing-equipment/dairy",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-zywnosci/nabial",
+      "ru": "/ru/catalog/oborudovanie-dlya-pishchevykh-produktov/molochnaya-produktsiya"
+    },
+    "children": [],
+    "index": false,
+    "parent": false
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-kharchovykh-produktiv/vyrobnytstvo-khliba",
+      "en": "/en/catalog/food-processing-equipment/bakery",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-zywnosci/piekarnictwo",
+      "ru": "/ru/catalog/oborudovanie-dlya-pishchevykh-produktov/proizvodstvo-khleba"
+    },
+    "children": [],
+    "index": true,
+    "parent": false
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-myasa-ta-ryby",
+      "en": "/en/catalog/meat-and-fish-processing-equipment",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-miesa-i-ryb",
+      "ru": "/ru/catalog/oborudovanie-dlya-myasa-i-ryby"
+    },
+    "children": [],
+    "index": true,
+    "parent": true
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-ravlykiv",
+      "en": "/en/catalog/snail-processing-equipment",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-slimakow",
+      "ru": "/ru/catalog/oborudovanie-dlya-ulitok"
+    },
+    "children": [],
+    "index": true,
+    "parent": true
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-horikhiv",
+      "en": "/en/catalog/nut-processing-equipment",
+      "pl": "/pl/catalog/maszyny-do-przetworstwa-orzechow",
+      "ru": "/ru/catalog/oborudovanie-dlya-orekhov"
+    },
+    "children": [],
+    "index": true,
+    "parent": true
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/obladnannya-dlya-nasinnya-ta-zerna",
+      "en": "/en/catalog/seed-and-grain-equipment",
+      "pl": "/pl/catalog/maszyny-do-nasion-i-ziarna",
+      "ru": "/ru/catalog/oborudovanie-dlya-semyan-i-zerna"
+    },
+    "children": [],
+    "index": true,
+    "parent": true
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/smittiesortuvalni-liniyi",
+      "en": "/en/catalog/waste-sorting-lines",
+      "pl": "/pl/catalog/linie-sortowania-odpadow",
+      "ru": "/ru/catalog/linii-sortirovki-otkhodov"
+    },
+    "children": [],
+    "index": true,
+    "parent": true
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/terytoriya-vidpochynku",
+      "en": "/en/catalog/outdoor-leisure",
+      "pl": "/pl/catalog/strefa-wypoczynku",
+      "ru": "/ru/catalog/territoriya-otdykha"
+    },
+    "children": [],
+    "index": false,
+    "parent": true
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/komplektuyuchi",
+      "en": "/en/catalog/components",
+      "pl": "/pl/catalog/komponenty",
+      "ru": "/ru/catalog/komplektuyushchie"
+    },
+    "children": [],
+    "index": true,
+    "parent": true
+  },
+  {
+    "paths": {
+      "ua": "/ua/catalog/transportery-ta-rolhanhy",
+      "en": "/en/catalog/conveyors-and-roller-conveyors",
+      "pl": "/pl/catalog/przenosniki-tasmowe-i-rolkowe",
+      "ru": "/ru/catalog/transportery-i-rolgangi"
+    },
+    "children": [],
+    "index": true,
+    "parent": true
+  }
+]

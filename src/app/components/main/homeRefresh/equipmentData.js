@@ -1,166 +1,321 @@
-import { berryCategory } from "../../../../lib/berryCatalog";
+import { berryCategory, berryEquipment, inspectionConveyors } from "../../../../lib/berryCatalog";
+
+const equipment = {
+  ...berryEquipment,
+  boxWasher: "6724c4b334ca0556e4ce923f",
+  wasteLine: "6729f6b7ced3f55ef81dc948",
+  garlicCloveGrader: "672dc32225735a2fb3e3a91a",
+  vegetableDrumWasher: "672dcd6125735a2fb3e3aac1",
+  mushroomLine: "672e0442594fc61eeaf87bf8",
+  vegetableBrushWasher: "672e0c8e594fc61eeaf87e91",
+  parcelConveyor: "672e43f7594fc61eeaf89603",
+  wasteAndLeavesLine: "673c5a190da4bc413f2807fb",
+  pumpkinSeedDryer: "673c64da0da4bc413f2809c4",
+  mixer: "673c79e50da4bc413f281311",
+  vegetableCrusher: "673c98e40da4bc413f281d36",
+  meatMarinator: "673ca4a70da4bc413f28254e",
+  walnutDryer: "673cb52b0da4bc413f282d8d",
+  walnutGrader: "673cb65c0da4bc413f282fa0",
+  snailGrader: "673cb72e0da4bc413f2831b5",
+  blancher: "673cb8880da4bc413f2833d0",
+  elevatorBuckets: "673cbcd30da4bc413f284079",
+  meatTables: "673cbdc30da4bc413f28429c",
+  containerConveyor: "6aead990f685fc3442b032b8",
+  bayLeafLine: "6aec59ddf685fc3442b3763f",
+  poultryScalder: "6aecccd8f685fc3442b51acb",
+  vegetableBlancher: "6af1e01cf685fc3442bee4af",
+  bagInBoxFiller: "6af49f27f685fc3442c37e06",
+  beltGrader: "6afd6ffb56a6aeb864ec06f2",
+};
+
+const produceWashingProject = "67c2023a61558741e29db416";
+const bakeryTransportProject = "67c1fdc561558741e29db2f8";
+const leafCleaningProject = "673f5176b271561fafc018de";
 
 export const equipmentCategories = [
-  { id: "berries", productIds: berryCategory.productIds },
+  {
+    ...berryCategory,
+    id: "berries",
+    names: {
+      ua: "Обладнання для переробки ягід",
+      en: "Berry processing equipment",
+      pl: "Maszyny do przetwórstwa owoców jagodowych",
+      ru: "Оборудование для переработки ягод",
+    },
+  },
   {
     id: "vegetables",
-    title: "Обладнання для переробки овочів і грибів",
-    products: [
-      "barabanna-myyka-dlya-ovochiv",
-      "shchitkova-myyka-dlya-ovochiv-ta-korneplodiv",
-      "shchitkova-myyka-dlya-polunytsi-i-hrybiv",
-      "liniya-myyky-ta-marynuvannya-hrybiv",
-      "barbotazhna-myykatyp-1",
-      "inspektsiynyy-konveier",
-      "inspektsiynyy-konveier-z-poliuretanovoyu-strichkoyu",
-      "inspektsiynyy-konveier-z-modul_noyu-strichkoyu",
-      "dvorivnevyy-inspektsiynyy-konveier",
-      "kalibrator-zubchykiv-chasnyku",
-      "drobarka-dlya-ovochiv",
-      "protyral_na-mashyna",
-      "zmishuvach",
-      "blanshuvach-dlya-ovochiv",
+    names: {
+      ua: "Обладнання для овочів та грибів",
+      en: "Vegetable and mushroom processing equipment",
+      pl: "Urządzenia do przetwarzania warzyw i grzybów",
+      ru: "Оборудование для овощей и грибов",
+    },
+    slugs: {
+      ua: "obladnannya-dlya-ovochiv-ta-hrybiv",
+      en: "vegetable-and-mushroom-processing-equipment",
+      pl: "maszyny-do-przetworstwa-warzyw-i-grzybow",
+      ru: "oborudovanie-dlya-ovoshchey-i-gribov",
+    },
+    image: "/static/home-refresh/vegetables-v2.jpg",
+    groups: [
+      {
+        names: {
+          ua: "Обладнання для овочів",
+          en: "Vegetable processing equipment",
+          pl: "Urządzenia do przetwarzania warzyw",
+          ru: "Оборудование для овощей",
+        },
+        slugs: { ua: "ovochi", en: "vegetables", pl: "warzywa", ru: "ovoshchi" },
+        productIds: [
+          equipment.bubbleWasher, ...inspectionConveyors, equipment.binTipper,
+          equipment.blancher, equipment.vegetableBlancher, equipment.vegetableDrumWasher,
+          equipment.vegetableBrushWasher, equipment.garlicCloveGrader, equipment.vegetableCrusher,
+          equipment.pulpingMachine, equipment.mixer,
+        ],
+        caseIds: [produceWashingProject],
+      },
+      {
+        names: {
+          ua: "Обладнання для грибів",
+          en: "Mushroom processing equipment",
+          pl: "Urządzenia do przetwarzania grzybów",
+          ru: "Оборудование для грибов",
+        },
+        slugs: { ua: "hryby", en: "mushrooms", pl: "grzyby", ru: "griby" },
+        productIds: [
+          equipment.bubbleWasher, ...inspectionConveyors, equipment.strawberryBrushWasher,
+          equipment.mushroomLine, equipment.beltGrader,
+        ],
+      },
     ],
   },
   {
     id: "fruit",
-    title: "Обладнання для переробки фруктів",
-    products: [
-      "barbotazhna-myykatyp-1",
-      "inspektsiynyy-konveier",
-      "inspektsiynyy-konveier-z-poliuretanovoyu-strichkoyu",
-      "inspektsiynyy-konveier-z-modul_noyu-strichkoyu",
-      "dvorivnevyy-inspektsiynyy-konveier",
-      "protyral_na-mashyna",
-      "pokhylyy-konveier-dlya-podachi-produktsiyi-na-zadanu-vysotu",
+    names: {
+      ua: "Обладнання для фруктів",
+      en: "Fruit processing equipment",
+      pl: "Urządzenia do przetwarzania owoców",
+      ru: "Оборудование для фруктов",
+    },
+    slugs: {
+      ua: "obladnannya-dlya-fruktiv",
+      en: "fruit-processing-equipment",
+      pl: "maszyny-do-przetworstwa-owocow",
+      ru: "oborudovanie-dlya-fruktov",
+    },
+    image: "/static/home-refresh/fruit-v2.jpg",
+    productIds: [
+      equipment.binTipper, equipment.bubbleWasher, equipment.inclinedConveyor,
+      equipment.pulpingMachine, ...inspectionConveyors, equipment.bagInBoxFiller,
     ],
+    caseIds: [produceWashingProject],
   },
   {
     id: "food",
-    title: "Обладнання для переробки харчових продуктів",
-    products: [
-      "konveier-z-metalodetektorom",
-      "konveier-iz-metalodetektorom-z-avtomatychnym-vidbrakuvannyam-produktu",
-      "shparchan-dlya-broyleriv",
-      "avtomatyzovana-sushka-harbuzovoho-nasinnya",
-      "mashyna-avtomatychnoho-rozlyvu-bag-in-box",
-      "liniya-dlya-lavrovoho-lysta",
-      "konveiery-dlya-transportuvannya-tary",
-      "vakuumnyy-marynator-dlya-myasa",
-      "kalibrator-dlya-ravlykiv",
-      "blanshuvach",
-      "stoly-dlya-obrobky-myasa",
+    names: {
+      ua: "Обладнання для харчових продуктів",
+      en: "Food processing equipment",
+      pl: "Urządzenia do przetwarzania żywności",
+      ru: "Оборудование для пищевых продуктов",
+    },
+    slugs: {
+      ua: "obladnannya-dlya-kharchovykh-produktiv",
+      en: "food-processing-equipment",
+      pl: "maszyny-do-przetworstwa-zywnosci",
+      ru: "oborudovanie-dlya-pishchevykh-produktov",
+    },
+    image: "/static/home-refresh/food-products.webp",
+    productIds: [equipment.containerConveyor],
+    groups: [
+      {
+        names: {
+          ua: "Обладнання для спецій",
+          en: "Spice processing equipment",
+          pl: "Urządzenia do przetwarzania przypraw",
+          ru: "Оборудование для специй",
+        },
+        slugs: { ua: "spetsiyi", en: "spices", pl: "przyprawy", ru: "spetsii" },
+        productIds: [equipment.bayLeafLine],
+      },
+      {
+        names: {
+          ua: "Обладнання для молочної продукції",
+          en: "Dairy processing equipment",
+          pl: "Urządzenia do przetwórstwa mlecznego",
+          ru: "Оборудование для молочной продукции",
+        },
+        slugs: { ua: "molochna-produktsiya", en: "dairy", pl: "nabial", ru: "molochnaya-produktsiya" },
+      },
+      {
+        names: {
+          ua: "Виробництво хліба",
+          en: "Bakery equipment",
+          pl: "Urządzenia piekarnicze",
+          ru: "Производство хлеба",
+        },
+        slugs: { ua: "vyrobnytstvo-khliba", en: "bakery", pl: "piekarnictwo", ru: "proizvodstvo-khleba" },
+        productIds: [equipment.boxWasher],
+        caseIds: [bakeryTransportProject],
+      },
     ],
   },
   {
-    id: "industrial",
-    title: "Промислове обладнання",
-    products: [
-      "liniya-kalibruvannya-ta-avtomatychnoho-zvazhuvannya-lokhyny",
-      "liniya-dlya-lavrovoho-lysta",
-      "liniya-sortuvannya-ta-obrobky-chornytsi",
-      "smittiesortuval_na-liniya",
-      "smitiesortuval_na-liniya-liniya-sortuvannya-tverdykh-pobutovykh-vidkhodiv-ta-opaloho-lystya",
-      "liniya-pervynnoyi-obrobky-oblipykhy",
-      "liniya-sortuvannya-zamorozhenoyi-oblipykhy",
-      "liniya-myyky-ta-marynuvannya-hrybiv",
-      "konveier-dlya-poshtovykh-posylok",
-      "perekydach-konteyneriv",
-      "myyka-yashchykiv",
-    ],
+    id: "meat",
+    names: {
+      ua: "Обладнання для м’яса та риби",
+      en: "Meat and fish processing equipment",
+      pl: "Urządzenia do przetwarzania mięsa i ryb",
+      ru: "Оборудование для мяса и рыбы",
+    },
+    slugs: {
+      ua: "obladnannya-dlya-myasa-ta-ryby",
+      en: "meat-and-fish-processing-equipment",
+      pl: "maszyny-do-przetworstwa-miesa-i-ryb",
+      ru: "oborudovanie-dlya-myasa-i-ryby",
+    },
+    image: "/static/home-refresh/meat-and-fish.webp",
+    productIds: [equipment.poultryScalder, equipment.meatMarinator, equipment.meatTables, equipment.boxWasher],
   },
   {
-    id: "metal",
-    title: "Металоконструкції",
-    products: [
-      "zvaryuval_nyy-stil",
-      "iemnosti-z-kharchovoyi-nerzhaviyuchoyi-stali",
-      "stoly-dlya-obrobky-myasa",
-    ],
+    id: "snails",
+    names: {
+      ua: "Обладнання для равликів",
+      en: "Snail processing equipment",
+      pl: "Urządzenia do przetwarzania ślimaków",
+      ru: "Оборудование для улиток",
+    },
+    slugs: {
+      ua: "obladnannya-dlya-ravlykiv",
+      en: "snail-processing-equipment",
+      pl: "maszyny-do-przetworstwa-slimakow",
+      ru: "oborudovanie-dlya-ulitok",
+    },
+    image: "/static/home-refresh/snail-processing.webp",
+    productIds: [equipment.snailGrader, equipment.bubbleWasher, ...inspectionConveyors],
+  },
+  {
+    id: "nuts",
+    names: {
+      ua: "Обладнання для горіхів",
+      en: "Nut processing equipment",
+      pl: "Urządzenia do przetwarzania orzechów",
+      ru: "Оборудование для орехов",
+    },
+    slugs: {
+      ua: "obladnannya-dlya-horikhiv",
+      en: "nut-processing-equipment",
+      pl: "maszyny-do-przetworstwa-orzechow",
+      ru: "oborudovanie-dlya-orekhov",
+    },
+    image: "/static/home-refresh/nut-processing.webp",
+    productIds: [equipment.walnutGrader, ...inspectionConveyors, equipment.walnutDryer],
+  },
+  {
+    id: "seeds",
+    names: {
+      ua: "Обладнання для насіння та зерна",
+      en: "Seed and grain equipment",
+      pl: "Urządzenia do nasion i ziarna",
+      ru: "Оборудование для семян и зерна",
+    },
+    slugs: {
+      ua: "obladnannya-dlya-nasinnya-ta-zerna",
+      en: "seed-and-grain-equipment",
+      pl: "maszyny-do-nasion-i-ziarna",
+      ru: "oborudovanie-dlya-semyan-i-zerna",
+    },
+    image: "/static/home-refresh/seeds-and-grain.webp",
+    productIds: [equipment.inclinedConveyor, equipment.pumpkinSeedDryer, ...inspectionConveyors, equipment.beltDoser],
+  },
+  {
+    id: "waste",
+    names: {
+      ua: "Сміттєсортувальні лінії",
+      en: "Waste sorting lines",
+      pl: "Linie sortowania odpadów",
+      ru: "Линии сортировки отходов",
+    },
+    slugs: {
+      ua: "smittiesortuvalni-liniyi",
+      en: "waste-sorting-lines",
+      pl: "linie-sortowania-odpadow",
+      ru: "linii-sortirovki-otkhodov",
+    },
+    image: "/static/home-refresh/waste-sorting.webp",
+    productIds: [equipment.wasteLine, equipment.wasteAndLeavesLine],
+    caseIds: [leafCleaningProject],
+  },
+  {
+    id: "leisure",
+    names: {
+      ua: "Територія відпочинку",
+      en: "Outdoor leisure",
+      pl: "Strefa wypoczynku",
+      ru: "Территория отдыха",
+    },
+    slugs: { ua: "terytoriya-vidpochynku", en: "outdoor-leisure", pl: "strefa-wypoczynku", ru: "territoriya-otdykha" },
+    image: "/static/home-refresh/outdoor-leisure.webp",
   },
   {
     id: "components",
-    title: "Комплектуючі",
-    products: [
-      "noriyni-kovshi-z-nerzhaviyuchoyi-stali",
-    ],
+    names: { ua: "Комплектуючі", en: "Components", pl: "Komponenty", ru: "Комплектующие" },
+    slugs: { ua: "komplektuyuchi", en: "components", pl: "komponenty", ru: "komplektuyushchie" },
+    image: "/static/home-refresh/components-v2.jpg",
+    productIds: [equipment.elevatorBuckets],
   },
   {
-    id: "other",
-    title: "Інше",
-    products: [
-      "vidokremlyuvach-zelenoyi-kozhury-dlya-volos_koho-horikhu",
-      "vibrosyto-yadra-volos_koho-horikha",
-      "sushka-volos_koho-horikha",
-      "kalibrator-yadra-volos_koho-horikha",
-      "buleryan",
-      "pichky",
-    ],
+    id: "conveyors",
+    names: {
+      ua: "Транспортери та рольганги",
+      en: "Conveyors and roller conveyors",
+      pl: "Przenośniki taśmowe i rolkowe",
+      ru: "Транспортёры и рольганги",
+    },
+    slugs: {
+      ua: "transportery-ta-rolhanhy",
+      en: "conveyors-and-roller-conveyors",
+      pl: "przenosniki-tasmowe-i-rolkowe",
+      ru: "transportery-i-rolgangi",
+    },
+    image: "/static/home-refresh/conveyors.webp",
+    productIds: [equipment.parcelConveyor, equipment.containerConveyor],
+    caseIds: [bakeryTransportProject],
   },
 ];
 
-// The public catalog snapshot keeps the landing page usable during API outages.
-export const initialEquipment = [
-  { id: "separator-plodonizhky", name: "Сепаратор плодоніжки" },
-  { id: "myyka-yashchykiv", name: "Мийка ящиків" },
-  { id: "inspektsiynyy-konveier", name: "Інспекційний конвеєр" },
-  { id: "protyral_na-mashyna", name: "Протиральна машина" },
-  { id: "pokhylyy-konveier-dlya-podachi-produktsiyi-na-zadanu-vysotu", name: "Похилий конвеєр для подачі продукції на задану висоту" },
-  { id: "smittiesortuval_na-liniya", name: "Сміттєсортувальна лінія" },
-  { id: "dvorivneve-vibrosyto-dlya-oblipykhy", name: "Дворівневе вібросито для обліпихи" },
-  { id: "perekydach-konteyneriv", name: "Перекидач контейнерів" },
-  { id: "separator-plodonizhky-z-barabanom-shcho-obertaiet_sya", name: "Сепаратор плодоніжки з барабаном, що обертається" },
-  { id: "liniya-sortuvannya-zamorozhenoyi-oblipykhy", name: "Лінія сортування замороженої обліпихи" },
-  { id: "vibroviyalka", name: "Вібровіялка" },
-  { id: "konveier-z-osushkoyu", name: "Конвеєр з осушкою" },
-  { id: "dvorivneve-vibrosyto-dlya-malyny", name: "Дворівневе вібросито для малини" },
-  { id: "kalibrator-zubchykiv-chasnyku", name: "Калібратор зубчиків часнику" },
-  { id: "barabanna-myyka-dlya-ovochiv", name: "Барабанна мийка для овочів" },
-  { id: "rozbrylyuvach", name: "Розбрилювач" },
-  { id: "separator-plodonizhky-z-obertayuchymysya-barabanom", name: "Сепаратор плодоніжки з обертаючимися барабаном" },
-  { id: "shnekovyy-transporter-podatchyk-dlya-yahid", name: "Шнековий транспортер (податчик для ягід)" },
-  { id: "shchitkova-myyka-dlya-polunytsi-i-hrybiv", name: "Щіткова мийка для полуниці і грибів" },
-  { id: "konveier-z-metalodetektorom", name: "Конвеєр з металодетектором" },
-  { id: "liniya-myyky-ta-marynuvannya-hrybiv", name: "Лінія мийки та маринування грибів" },
-  { id: "kaskadne-vibrosyto", name: "Каскадне вібросито" },
-  { id: "shchitkova-myyka-dlya-ovochiv-ta-korneplodiv", name: "Щіткова мийка для овочів та корнеплодів" },
-  { id: "liniya-sortuvannya-ta-obrobky-chornytsi", name: "Лінія сортування та обробки чорниці" },
-  { id: "inspektsiynyy-konveier-z-poliuretanovoyu-strichkoyu", name: "Інспекційний конвеєр з поліуретановою стрічкою" },
-  { id: "poliruval_nyk-dlya-yahody", name: "Полірувальник для ягоди" },
-  { id: "barbotazhna-myykatyp-1", name: "Барботажна мийка(тип 1)" },
-  { id: "konveier-dlya-poshtovykh-posylok", name: "Конвеєр для поштових посилок" },
-  { id: "kalibrator-dlya-polunytsi", name: "Калібратор для полуниці" },
-  { id: "smitiesortuval_na-liniya-liniya-sortuvannya-tverdykh-pobutovykh-vidkhodiv-ta-opaloho-lystya", name: "Смітєсортувальна лінія (лінія сортування твердих побутових відходів та опалого листя)" },
-  { id: "avtomatyzovana-sushka-harbuzovoho-nasinnya", name: "Автоматизована сушка гарбузового насіння" },
-  { id: "zvaryuval_nyy-stil", name: "Зварювальний стіл" },
-  { id: "inspektsiynyy-konveier-z-modul_noyu-strichkoyu", name: "Інспекційний конвеєр з модульною стрічкою" },
-  { id: "vidokremlyuvach-hilok-dlya-oblipykhy", name: "ВІДОКРЕМЛЮВАЧ ГІЛОК ДЛЯ ОБЛІПИХИ" },
-  { id: "zmishuvach", name: "Змішувач" },
-  { id: "drobarka-dlya-ovochiv", name: "Дробарка для овочів" },
-  { id: "dvorivnevyy-kalibrator-dlya-oblipykhy", name: "Дворівневий калібратор для обліпихи" },
-  { id: "vakuumnyy-marynator-dlya-myasa", name: "Вакуумний маринатор для мʼяса" },
-  { id: "vidokremlyuvach-zelenoyi-kozhury-dlya-volos_koho-horikhu", name: "Відокремлювач Зеленої Кожури для Волоського Горіху" },
-  { id: "vibrosyto-yadra-volos_koho-horikha", name: "Вібросито Ядра Волоського Горіха" },
-  { id: "sushka-volos_koho-horikha", name: "Сушка Волоського Горіха" },
-  { id: "kalibrator-yadra-volos_koho-horikha", name: "Калібратор Ядра Волоського Горіха" },
-  { id: "kalibrator-dlya-ravlykiv", name: "Калібратор для Равликів" },
-  { id: "blanshuvach", name: "Бланшувач" },
-  { id: "buleryan", name: "Булерʼян" },
-  { id: "iemnosti-z-kharchovoyi-nerzhaviyuchoyi-stali", name: "Ємності з харчової нержавіючої сталі" },
-  { id: "pichky", name: "Пічки" },
-  { id: "noriyni-kovshi-z-nerzhaviyuchoyi-stali", name: "Норійні ковші з нержавіючої сталі" },
-  { id: "stoly-dlya-obrobky-myasa", name: "Столи для обробки мʼяса" },
-  { id: "drobarka-dlya-malyny-hrytsovnik", name: "Дробарка для малини - Грицовнік" },
-  { id: "konveier-iz-metalodetektorom-z-avtomatychnym-vidbrakuvannyam-produktu", name: "Конвеєр із металодетектором з автоматичним відбракуванням продукту" },
-  { id: "konveiery-dlya-transportuvannya-tary", name: "Конвеєри для транспортування тари" },
-  { id: "liniya-dlya-lavrovoho-lysta", name: "Лінія для лаврового листа" },
-  { id: "shparchan-dlya-broyleriv", name: "Шпарчан для бройлерів" },
-  { id: "liniya-kalibruvannya-ta-avtomatychnoho-zvazhuvannya-lokhyny", name: "Лінія калібрування та автоматичного зважування лохини" },
-  { id: "vibroplatforma-dlya-malyny", name: "Віброплатформа для малини" },
-  { id: "blanshuvach-dlya-ovochiv", name: "Бланшувач для овочів" },
-  { id: "viyalka-dlya-svizhykh-ta-zamorozhenykh-yahid-iz-konveiernoyu-podacheyu", name: "Віялка для свіжих та заморожених ягід із конвеєрною подачею" },
-  { id: "dvorivnevyy-inspektsiynyy-konveier", name: "Дворівневий інспекційний конвеєр" },
-  { id: "strichkovyy-dozator-", name: "Стрічковий дозатор" },
-  { id: "liniya-pervynnoyi-obrobky-oblipykhy", name: "Лінія первинної обробки обліпихи" },
-  { id: "mashyna-avtomatychnoho-rozlyvu-bag-in-box", name: "Машина автоматичного розливу bag-in-box" },
-];
+export function equipmentCategoryForSlug(lng, slug) {
+  return equipmentCategories.find(category => category.slugs[lng] === slug);
+}
+
+export function equipmentCategoryPath(lng, category, group) {
+  const root = `/catalog/${category.slugs[lng]}`;
+  return group ? `${root}/${group.slugs[lng]}` : root;
+}
+
+export function equipmentCategoryPaths(category, group) {
+  return Object.fromEntries(Object.keys(category.slugs).map(lng => [
+    lng, `/${lng}${equipmentCategoryPath(lng, category, group)}`,
+  ]));
+}
+
+export function equipmentProductIds(category) {
+  return [...new Set([
+    ...(category.productIds ?? []),
+    ...(category.groups ?? []).flatMap(group => group.productIds ?? []),
+  ])];
+}
+
+export function equipmentProjectIds(category) {
+  return [...new Set([
+    ...(category.caseIds ?? []),
+    ...(category.groups ?? []).flatMap(group => group.caseIds ?? []),
+  ])];
+}
+
+export function equipmentCategoryHasContent(category, products, works) {
+  const productIds = equipmentProductIds(category);
+  const caseIds = equipmentProjectIds(category);
+  return products.some(product => productIds.includes(String(product._id))) ||
+    works.some(project => caseIds.includes(String(project._id)));
+}
