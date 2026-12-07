@@ -9,7 +9,6 @@ import {
 } from "react-icons/lu";
 import { localizedSlugs } from "../../../../utils/transliterate";
 import { equipmentCategories, equipmentCategoryPath, equipmentProductIds } from "./equipmentData";
-import snapshot from "./equipmentSnapshot.json";
 import homeCopy from "./homeCopy";
 import styles from "./homeRefresh.module.css";
 
@@ -78,11 +77,12 @@ export default function EquipmentCategories({ lng = "ua" }) {
     }
     return names;
   }, [lng]);
-  const [products, setProducts] = useState(() => localizedEquipment(snapshot, lng));
+  const [products, setProducts] = useState([]);
+  const [catalogStatus, setCatalogStatus] = useState("catalogLoading");
   const [query, setQuery] = useState("");
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [view, setView] = useState(null);
-  const requested = useRef(false);
+  const catalogRequestPending = useRef(false);
   const dialog = useRef(null);
   const searchInput = useRef(null);
   const suggestionsList = useRef(null);
@@ -90,23 +90,28 @@ export default function EquipmentCategories({ lng = "ua" }) {
 
   const matches = useMemo(() => findEquipment(products, query, categoryNames), [products, query, categoryNames]);
   const showSuggestions = suggestionsOpen && Boolean(query.trim());
+  const catalogMessage = copy[catalogStatus];
 
   function loadLiveCatalog() {
-    if (requested.current) return;
-    requested.current = true;
+    if (catalogRequestPending.current) return;
+    catalogRequestPending.current = true;
+    setCatalogStatus("catalogLoading");
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 6000);
-    fetch("/api/products", { signal: controller.signal })
+    fetch("/api/products", { cache: "no-store", signal: controller.signal })
       .then(response => {
         if (!response.ok) throw new Error("Unable to load equipment");
         return response.json();
       })
       .then(data => {
-        const entries = localizedEquipment(data, lng);
-        if (entries.length) setProducts(entries);
+        setProducts(localizedEquipment(data, lng));
+        setCatalogStatus(null);
       })
-      .catch(() => { requested.current = false; })
-      .finally(() => clearTimeout(timeout));
+      .catch(() => setCatalogStatus("catalogError"))
+      .finally(() => {
+        clearTimeout(timeout);
+        catalogRequestPending.current = false;
+      });
   }
 
   function openCatalog(nextView, opener) {
@@ -176,7 +181,7 @@ export default function EquipmentCategories({ lng = "ua" }) {
           />
           <button type="submit">{copy.find}</button>
           <div id="equipment-suggestions" className={styles.suggestions} ref={suggestionsList} hidden={!showSuggestions}>
-            {matches.length ? (
+            {catalogMessage ? <p>{catalogMessage}</p> : matches.length ? (
               <ul aria-label={copy.suggestions}>
                 {matches.slice(0, 6).map(({ id, name, href }) => (
                   <li key={id}><Link href={href} prefetch={false}>{name}</Link></li>
@@ -185,7 +190,7 @@ export default function EquipmentCategories({ lng = "ua" }) {
             ) : <p>{copy.noSuggestions}</p>}
           </div>
           <span className={styles.visuallyHidden} role="status">
-            {showSuggestions ? `${copy.found} ${matches.length}` : ""}
+            {showSuggestions ? catalogMessage ?? `${copy.found} ${matches.length}` : ""}
           </span>
         </form>
 
@@ -230,7 +235,7 @@ export default function EquipmentCategories({ lng = "ua" }) {
             <button className={styles.dialogClose} type="submit" aria-label={copy.close}><LuX aria-hidden="true" /></button>
           </form>
         </div>
-        {results.length ? (
+        {catalogMessage ? <p className={styles.empty} role="status">{catalogMessage}</p> : results.length ? (
           <ul className={styles.results}>
             {results.map(({ id, name, href }) => (
               <li key={id}><Link href={href} prefetch={false}>{name}<LuArrowRight aria-hidden="true" /></Link></li>

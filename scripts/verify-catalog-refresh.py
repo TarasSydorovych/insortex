@@ -14,6 +14,17 @@ directory = Path(__file__).parent
 routes = json.loads((directory / "catalog-refresh-routes.json").read_text())
 manifest = json.loads((directory / "catalog-refresh-files.json").read_text())
 languages = {"ua": "uk", "en": "en", "pl": "pl", "ru": "ru"}
+withdrawn_product_ids = {"6729ffbbced3f55ef81dcb2b", "673c9db10da4bc413f282343"}
+withdrawn_product_paths = {
+    "/ua/product/dvorivneve-vibrosyto-dlya-oblipykhy",
+    "/ua/product/dvorivnevyy-kalibrator-dlya-oblipykhy",
+    "/en/product/two-level-vibrating-sieve-for-sea-buckthorn",
+    "/en/product/two-level-sea-buckthorn-calibrator",
+    "/pl/product/dwupoziomowe-sito-wibracyjne-do-rokitnika",
+    "/pl/product/dwupoziomowy-kalibrator-do-rokitnika",
+    "/ru/product/dvukhurovnevoe-vybrosyto-dlya-oblepykhy",
+    "/ru/product/dvukhurovnevyy-kalybrator-dlya-oblepykhy",
+}
 
 
 def get(path):
@@ -97,6 +108,10 @@ sitemap = ElementTree.fromstring(get("/sitemap.xml"))
 urls = [urlsplit(node.text).path for node in sitemap.findall(".//{*}loc")]
 check(bool(urls) and len(urls) == len(set(urls)), "Порожній sitemap або дублікати URL")
 url_set = set(urls)
+active_product_ids = {str(product["_id"]) for product in json.loads(get("/api/products"))}
+check(bool(active_product_ids), "Каталог не повернув активних товарів")
+check(active_product_ids.isdisjoint(withdrawn_product_ids), "Вилучене обладнання для обліпихи ще є в каталозі")
+check(url_set.isdisjoint(withdrawn_product_paths), "Вилучені URL обладнання для обліпихи ще є в sitemap")
 for route in routes:
     for path in route["paths"].values():
         check((path in url_set) == route["index"], f"Статус {path} у sitemap відрізняється від очікуваного")
