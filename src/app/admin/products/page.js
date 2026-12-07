@@ -363,7 +363,7 @@ import { useRouter } from "next/navigation";
 import axios from "axios";
 import css from "../../components/admin/admin.module.css";
 import BackMenu from "../../components/admin/backMenu";
-import Swal from "sweetalert2";
+import { confirmProductDeletion } from "../../components/admin/confirmProductDeletion";
 
 export default function ProductsList() {
   const [products, setProducts] = useState([]);
@@ -371,17 +371,21 @@ export default function ProductsList() {
   const router = useRouter();
 
   useEffect(() => {
-    fetchProducts();
+    const controller = new AbortController();
+    fetchProducts(controller.signal);
     fetchCategories();
+    return () => controller.abort();
   }, []);
 
-  // Функція для завантаження товарів
-  const fetchProducts = async () => {
+  const fetchProducts = async (signal) => {
     try {
-      const response = await axios.get("/api/products");
-      setProducts(response.data);
+      const response = await fetch("/api/products", { cache: "no-store", signal });
+      if (!response.ok) throw new Error("Не вдалося завантажити товари");
+      setProducts(await response.json());
     } catch (error) {
-      console.error("Помилка при завантаженні товарів:", error);
+      if (error.name !== "AbortError") {
+        console.error("Помилка при завантаженні товарів:", error);
+      }
     }
   };
 
@@ -401,29 +405,10 @@ export default function ProductsList() {
     return category ? category.name.ua : "Без категорії";
   };
 
-  // Функція для видалення товару
-  const deleteProduct = async (productId) => {
-    try {
-      const result = await Swal.fire({
-        title: "Ви впевнені?",
-        text: "Цей товар буде видалено назавжди!",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonColor: "#d33",
-        cancelButtonColor: "#3085d6",
-        confirmButtonText: "Так, видалити!",
-        cancelButtonText: "Скасувати",
-      });
-
-      if (result.isConfirmed) {
-        await axios.delete(`/api/products?id=${productId}`);
-        Swal.fire("Видалено!", "Товар було успішно видалено.", "success");
-        fetchProducts();
-      }
-    } catch (error) {
-      Swal.fire("Помилка!", "Не вдалося видалити товар.", "error");
-    }
-  };
+  const deleteProduct = (product) =>
+    confirmProductDeletion(product, (id) => {
+      setProducts((current) => current.filter((item) => item._id !== id));
+    });
 
   // Функція для редагування товару
   const editProduct = (productId) => {
@@ -470,7 +455,7 @@ export default function ProductsList() {
                     </button>
                     <button
                       className={css.deleteButton}
-                      onClick={() => deleteProduct(product._id)}
+                      onClick={() => deleteProduct(product)}
                     >
                       Видалити
                     </button>

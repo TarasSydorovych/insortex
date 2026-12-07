@@ -1,7 +1,8 @@
 "use client"; // Додаємо на початку файлу
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation"; // Використовуємо правильний імпорт для app directory
+import { useRouter } from "next/navigation";
+import { confirmProductDeletion } from "../../../components/admin/confirmProductDeletion";
 
 export default function ProductsList() {
   const [products, setProducts] = useState([]);
@@ -9,38 +10,29 @@ export default function ProductsList() {
   const router = useRouter(); // Використовуємо для навігації
 
   useEffect(() => {
-    fetchProducts();
+    const controller = new AbortController();
+    fetchProducts(controller.signal);
+    return () => controller.abort();
   }, []);
 
-  // Функція для завантаження товарів
-  const fetchProducts = async () => {
-    setLoading(true);
+  const fetchProducts = async (signal) => {
     try {
-      const response = await fetch("/api/products"); // Запит на API для отримання всіх товарів
-      const data = await response.json();
-      setProducts(data); // Збереження товарів у стані
+      const response = await fetch("/api/products", { cache: "no-store", signal });
+      if (!response.ok) throw new Error("Не вдалося завантажити товари");
+      setProducts(await response.json());
     } catch (error) {
-      console.error("Помилка при завантаженні товарів:", error);
+      if (error.name !== "AbortError") {
+        console.error("Помилка при завантаженні товарів:", error);
+      }
+    } finally {
+      if (!signal.aborted) setLoading(false);
     }
-    setLoading(false);
   };
 
-  // Функція для видалення товару
-  const deleteProduct = async (productId) => {
-    try {
-      const response = await fetch(`/api/products?id=${productId}`, {
-        method: "DELETE", // Виклик API для видалення товару
-      });
-      if (response.status === 204) {
-        alert("Товар успішно видалено!");
-        fetchProducts(); // Оновлюємо список після видалення
-      } else {
-        alert("Не вдалося видалити товар");
-      }
-    } catch (error) {
-      console.error("Помилка при видаленні товару:", error);
-    }
-  };
+  const deleteProduct = (product) =>
+    confirmProductDeletion(product, (id) => {
+      setProducts((current) => current.filter((item) => item._id !== id));
+    });
 
   // Функція для редагування товару
   const editProduct = (productId) => {
@@ -59,7 +51,7 @@ export default function ProductsList() {
           <li key={product._id} style={{ marginBottom: "20px" }}>
             <h2>{product.name.ua}</h2>
             <p>{product.shortDescription?.ua || "Опис відсутній"}</p>
-            <button onClick={() => deleteProduct(product._id)}>Видалити</button>
+            <button onClick={() => deleteProduct(product)}>Видалити</button>
             <button
               onClick={() => editProduct(product._id)}
               style={{ marginLeft: "10px" }}

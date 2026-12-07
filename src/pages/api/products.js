@@ -7,9 +7,13 @@ const translatedFields = ["name", "shortDescription", "longDescription", "seotit
 const otherFields = ["images", "characteristics", "videoUrl", "model3dFile", "category"];
 
 export default async function handler(req, res) {
-  await mongooseConnect();
-
   const { method } = req;
+  if (method === "DELETE") {
+    await handleDeleteRequest(req, res);
+    return;
+  }
+
+  await mongooseConnect();
 
   switch (method) {
     case "GET":
@@ -21,9 +25,6 @@ export default async function handler(req, res) {
     case "PUT":
       await handlePutRequest(req, res);
       break;
-    case "DELETE":
-      await handleDeleteRequest(req, res);
-      break;
     default:
       res.setHeader("Allow", ["GET", "POST", "PUT", "DELETE"]);
       res.status(405).end(`Метод ${method} не дозволений`);
@@ -32,6 +33,7 @@ export default async function handler(req, res) {
 }
 
 async function handleGetRequest(req, res) {
+  res.setHeader("Cache-Control", "no-store");
   try {
     const { categoryId } = req.query;
     const filter = categoryId
@@ -114,11 +116,23 @@ async function handlePutRequest(req, res) {
 }
 
 async function handleDeleteRequest(req, res) {
+  const { id } = req.query;
+  if (typeof id !== "string" || !/^[0-9a-f]{24}$/i.test(id)) {
+    return res.status(400).json({ message: "Некоректний ідентифікатор товару" });
+  }
+
   try {
-    const { id } = req.query;
-    await Product.findByIdAndDelete(id);
-    res.status(204).send();
+    await mongooseConnect();
+    const deletedProduct = await Product.findByIdAndDelete(id);
+    if (!deletedProduct) {
+      return res.status(404).json({
+        code: "PRODUCT_NOT_FOUND",
+        message: "Товар не знайдено",
+      });
+    }
+    return res.status(204).end();
   } catch (error) {
-    res.status(500).json({ message: "Помилка при видаленні товару", error });
+    console.error("Помилка при видаленні товару", error);
+    return res.status(500).json({ message: "Не вдалося видалити товар" });
   }
 }

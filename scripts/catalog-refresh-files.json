@@ -1,4 +1,20 @@
 {
+  "src/app/admin/products/list/page.js": {
+    "previous": [
+      "5809d31e07715e7aaf2a250148c92b17d98c2ad2d0b6248b6a136e3dc6127f71"
+    ],
+    "sha256": "89c5afc073207dc1abfb848a9d0fe7b3c32d1ccaaf5bf89fd083cf6f6cd7c788"
+  },
+  "src/app/admin/products/page.js": {
+    "previous": [
+      "b25aba8e761d828bee285f8a5772d3ab907aa10a165439644f0ccd69f527aaba"
+    ],
+    "sha256": "d3ea59b34063bc4144a30be7b94473266c2b202cf6b46bcecb477f331ff612e9"
+  },
+  "src/app/components/admin/confirmProductDeletion.js": {
+    "previous": [],
+    "sha256": "bd3b3f9cb86d0ecf14da735246776d54aa7238bf8714cfe86da3c19f037c98c5"
+  },
   "src/app/components/main/homeRefresh/EquipmentCategories.jsx": {
     "previous": [
       "27825881b32eddd4384215509b291a2a684746bc4f5747db281105146150828f"
@@ -13,8 +29,14 @@
   },
   "src/lib/publishedCatalog.js": {
     "previous": [
-      "696f99cb9e5c936107e6fbfcf23b1840643cf5916f8c236785c0d802dd13faaa"
+      "52c37eb94d75f73a731442322bc4ffafe6e921868ad4d74d8bc7c520cccc0108"
     ],
-    "sha256": "52c37eb94d75f73a731442322bc4ffafe6e921868ad4d74d8bc7c520cccc0108"
+    "sha256": "696f99cb9e5c936107e6fbfcf23b1840643cf5916f8c236785c0d802dd13faaa"
+  },
+  "src/pages/api/products.js": {
+    "previous": [
+      "e0c93793be0bca82f92939a609dc3122d38d2ca341772beb45dcdabc3c4e09f2"
+    ],
+    "sha256": "dc48b43345bcf6e0bc2450f0580205793cc30674d2d1b0cd68d6bd652c295056"
   }
 }
