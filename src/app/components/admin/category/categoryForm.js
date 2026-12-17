@@ -86,12 +86,12 @@
 //   };
 
 //   return (
-//     <form onSubmit={handleSubmit} className={css.formWrapCat}>
+//     <form onSubmit={handleSubmit} className={css.formPanel}>
 //       {/* Назва категорії на різних мовах */}
-//       <div className={css.wrapOneMenuLinkf}>
+//       <div className={css.fieldGrid}>
 //         {["ua", "en", "ru", "pl"].map((lang) => (
-//           <div key={lang} className={css.labelWithNameCat}>
-//             <label className={css.catLabel}>
+//           <div key={lang} className={css.field}>
+//             <label className={css.fieldLabel}>
 //               Назва категорії ({lang.toUpperCase()})
 //             </label>
 //             <input
@@ -110,10 +110,10 @@
 //         ))}
 //       </div>
 //       {/* Short Title на різних мовах */}
-//       <div className={css.wrapOneMenuLinkf}>
+//       <div className={css.fieldGrid}>
 //         {["ua", "en", "ru", "pl"].map((lang) => (
-//           <div key={lang} className={css.labelWithNameCat}>
-//             <label className={css.catLabel}>
+//           <div key={lang} className={css.field}>
+//             <label className={css.fieldLabel}>
 //               Short Title ({lang.toUpperCase()})
 //             </label>
 //             <input
@@ -134,10 +134,10 @@
 //         ))}
 //       </div>
 //       {/* Long Description на різних мовах */}{" "}
-//       <div className={css.wrapOneMenuLinkf}>
+//       <div className={css.fieldGrid}>
 //         {["ua", "en", "ru", "pl"].map((lang) => (
-//           <div key={lang} className={css.labelWithNameCat}>
-//             <label className={css.catLabel}>
+//           <div key={lang} className={css.field}>
+//             <label className={css.fieldLabel}>
 //               Long Description ({lang.toUpperCase()})
 //             </label>
 //             <textarea
@@ -154,10 +154,10 @@
 //         ))}
 //       </div>
 //       {/* SEO Title на різних мовах */}{" "}
-//       <div className={css.wrapOneMenuLinkf}>
+//       <div className={css.fieldGrid}>
 //         {["ua", "en", "ru", "pl"].map((lang) => (
-//           <div key={lang} className={css.labelWithNameCat}>
-//             <label className={css.catLabel}>
+//           <div key={lang} className={css.field}>
+//             <label className={css.fieldLabel}>
 //               SEO Title ({lang.toUpperCase()})
 //             </label>
 //             <input
@@ -175,10 +175,10 @@
 //         ))}
 //       </div>
 //       {/* SEO Description на різних мовах */}{" "}
-//       <div className={css.wrapOneMenuLinkf}>
+//       <div className={css.fieldGrid}>
 //         {["ua", "en", "ru", "pl"].map((lang) => (
-//           <div key={lang} className={css.labelWithNameCat}>
-//             <label className={css.catLabel}>
+//           <div key={lang} className={css.field}>
+//             <label className={css.fieldLabel}>
 //               SEO Description ({lang.toUpperCase()})
 //             </label>
 //             <textarea
@@ -197,8 +197,8 @@
 //           </div>
 //         ))}
 //       </div>
-//       <div className={css.labelWithNameCat}>
-//         <label className={css.catLabel}>Image URL</label>
+//       <div className={css.field}>
+//         <label className={css.fieldLabel}>Image URL</label>
 //         <input
 //           type="text"
 //           value={formState.image}
@@ -217,11 +217,7 @@ import { useState, useEffect, useCallback } from "react";
 import axios from "axios";
 import css from "../admin.module.css";
 import Swal from "sweetalert2";
-import dynamic from "next/dynamic";
-import "react-quill/dist/quill.snow.css";
-
-// Динамічне завантаження React Quill
-const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
+import AdminRichText from "../AdminRichText";
 
 // Налаштування інструментів панелі
 const modules = {
@@ -360,159 +356,174 @@ export default function CategoryForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className={css.formWrapCat}>
-      {/* Назва категорії на різних мовах */}
-      <div className={css.wrapOneMenuLinkf}>
-        {["ua", "en", "ru", "pl"].map((lang) => (
-          <div key={lang} className={css.labelWithNameCat}>
-            <label className={css.catLabel}>
-              Назва категорії ({lang.toUpperCase()})
+    <form onSubmit={handleSubmit} className={css.formPanel}>
+      <section className={css.formSection}>
+        <h2>Основні дані</h2>
+        <div className={css.fieldGrid}>
+          {["ua", "en", "ru", "pl"].map((lang) => (
+            <div key={lang} className={css.field}>
+              <label
+                className={css.fieldLabel}
+                htmlFor={"category-name-" + lang}
+              >
+                Назва категорії ({lang.toUpperCase()})
+              </label>
+              <input
+                id={"category-name-" + lang}
+                type="text"
+                value={formState.name[lang]}
+                onChange={(e) =>
+                  setFormState({
+                    ...formState,
+                    name: { ...formState.name, [lang]: e.target.value },
+                  })
+                }
+                required
+              />
+            </div>
+          ))}
+        </div>
+        <div className={css.fieldGrid}>
+          <div className={css.field}>
+            <label className={css.fieldLabel} htmlFor="category-parent">
+              Батьківська категорія
+            </label>
+            <select
+              id="category-parent"
+              value={formState.parent}
+              onChange={(e) =>
+                setFormState({ ...formState, parent: e.target.value })
+              }
+            >
+              <option value="">Без батьківської категорії</option>
+              {categories.map((category) => (
+                <option key={category._id} value={category._id}>
+                  {category.name.ua}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className={css.field}>
+            <label className={css.fieldLabel} htmlFor="category-image">
+              URL зображення
             </label>
             <input
+              id="category-image"
               type="text"
-              className={css.inputInCate}
-              value={formState.name[lang]}
+              value={formState.image}
               onChange={(e) =>
-                setFormState({
-                  ...formState,
-                  name: { ...formState.name, [lang]: e.target.value },
-                })
-              }
-              required
-            />
-          </div>
-        ))}
-      </div>
-
-      {/* Вибір батьківської категорії */}
-      <div className={css.labelWithNameCat}>
-        <label className={css.catLabel}>Батьківська категорія</label>
-        <select
-          className={css.inputInCate}
-          value={formState.parent}
-          onChange={(e) =>
-            setFormState({ ...formState, parent: e.target.value })
-          }
-        >
-          <option value="">Без батьківської категорії</option>
-          {categories && categories.length > 0 ? (
-            categories.map((category) => (
-              <option key={category._id} value={category._id}>
-                {category.name.ua}
-              </option>
-            ))
-          ) : (
-            <option disabled>Завантаження категорій...</option>
-          )}
-        </select>
-      </div>
-
-      {/* Довгий опис з підтримкою HTML для кожної мови */}
-      <div className={css.wrapOneMenuLinkf}>
-        {["ua", "en", "ru", "pl"].map((lang) => (
-          <div key={lang} className={css.labelWithNameCatWith}>
-            <label className={css.catLabel}>
-              Довгий опис ({lang.toUpperCase()})
-            </label>
-            <ReactQuill
-              className={css.reacrQilrddf}
-              theme="snow"
-              value={formState.longdesc[lang]}
-              onChange={(value) => handleLongDescChange(lang, value)}
-              modules={modules}
-              formats={formats}
-            />
-          </div>
-        ))}
-      </div>
-
-      {/* Short Title на різних мовах */}
-      <div className={css.wrapOneMenuLinkf}>
-        {["ua", "en", "ru", "pl"].map((lang) => (
-          <div key={lang} className={css.labelWithNameCat}>
-            <label className={css.catLabel}>
-              Короткий заголовок ({lang.toUpperCase()})
-            </label>
-            <input
-              type="text"
-              className={css.inputInCate}
-              value={formState.shorttitle[lang]}
-              onChange={(e) =>
-                setFormState({
-                  ...formState,
-                  shorttitle: {
-                    ...formState.shorttitle,
-                    [lang]: e.target.value,
-                  },
-                })
+                setFormState({ ...formState, image: e.target.value })
               }
             />
           </div>
-        ))}
+        </div>
+      </section>
+      <section className={css.formSection}>
+        <h2>Опис категорії</h2>
+        <div className={css.fieldGrid}>
+          {["ua", "en", "ru", "pl"].map((lang) => (
+            <div key={lang} className={css.field}>
+              <label
+                className={css.fieldLabel}
+                htmlFor={"category-short-" + lang}
+              >
+                Короткий заголовок ({lang.toUpperCase()})
+              </label>
+              <input
+                id={"category-short-" + lang}
+                type="text"
+                value={formState.shorttitle[lang]}
+                onChange={(e) =>
+                  setFormState({
+                    ...formState,
+                    shorttitle: {
+                      ...formState.shorttitle,
+                      [lang]: e.target.value,
+                    },
+                  })
+                }
+              />
+            </div>
+          ))}
+        </div>
+        <div className={css.fieldGrid}>
+          {["ua", "en", "ru", "pl"].map((lang) => (
+            <div
+              key={lang}
+              className={css.field}
+              role="group"
+              aria-labelledby={"category-long-" + lang}
+            >
+              <span className={css.fieldLabel} id={"category-long-" + lang}>
+                Довгий опис ({lang.toUpperCase()})
+              </span>
+              <AdminRichText
+                theme="snow"
+                value={formState.longdesc[lang]}
+                onChange={(value) => handleLongDescChange(lang, value)}
+                modules={modules}
+                formats={formats}
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className={css.formSection}>
+        <h2>SEO</h2>
+        <div className={css.fieldGrid}>
+          {["ua", "en", "ru", "pl"].map((lang) => (
+            <div key={lang} className={css.field}>
+              <label
+                className={css.fieldLabel}
+                htmlFor={"category-seo-title-" + lang}
+              >
+                SEO заголовок ({lang.toUpperCase()})
+              </label>
+              <input
+                id={"category-seo-title-" + lang}
+                type="text"
+                value={formState.seotitle[lang]}
+                onChange={(e) =>
+                  setFormState({
+                    ...formState,
+                    seotitle: { ...formState.seotitle, [lang]: e.target.value },
+                  })
+                }
+              />
+            </div>
+          ))}
+        </div>
+        <div className={css.fieldGrid}>
+          {["ua", "en", "ru", "pl"].map((lang) => (
+            <div key={lang} className={css.field}>
+              <label
+                className={css.fieldLabel}
+                htmlFor={"category-seo-description-" + lang}
+              >
+                SEO опис ({lang.toUpperCase()})
+              </label>
+              <textarea
+                id={"category-seo-description-" + lang}
+                value={formState.ceodescriptions[lang]}
+                onChange={(e) =>
+                  setFormState({
+                    ...formState,
+                    ceodescriptions: {
+                      ...formState.ceodescriptions,
+                      [lang]: e.target.value,
+                    },
+                  })
+                }
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+      <div className={css.formActions}>
+        <button type="submit" className={css.primaryButton}>
+          {selectedCategory ? "Оновити категорію" : "Додати категорію"}
+        </button>
       </div>
-
-      {/* SEO Title на різних мовах */}
-      <div className={css.wrapOneMenuLinkf}>
-        {["ua", "en", "ru", "pl"].map((lang) => (
-          <div key={lang} className={css.labelWithNameCat}>
-            <label className={css.catLabel}>
-              SEO заголовок ({lang.toUpperCase()})
-            </label>
-            <input
-              type="text"
-              className={css.inputInCate}
-              value={formState.seotitle[lang]}
-              onChange={(e) =>
-                setFormState({
-                  ...formState,
-                  seotitle: { ...formState.seotitle, [lang]: e.target.value },
-                })
-              }
-            />
-          </div>
-        ))}
-      </div>
-
-      {/* SEO Description на різних мовах */}
-      <div className={css.wrapOneMenuLinkf}>
-        {["ua", "en", "ru", "pl"].map((lang) => (
-          <div key={lang} className={css.labelWithNameCat}>
-            <label className={css.catLabel}>
-              SEO опис ({lang.toUpperCase()})
-            </label>
-            <textarea
-              className={css.textAreaInCate}
-              value={formState.ceodescriptions[lang]}
-              onChange={(e) =>
-                setFormState({
-                  ...formState,
-                  ceodescriptions: {
-                    ...formState.ceodescriptions,
-                    [lang]: e.target.value,
-                  },
-                })
-              }
-            />
-          </div>
-        ))}
-      </div>
-
-      {/* Поле для зображення */}
-      <div className={css.labelWithNameCat}>
-        <label className={css.catLabel}>URL зображення</label>
-        <input
-          type="text"
-          className={css.inputInCate}
-          value={formState.image}
-          onChange={(e) =>
-            setFormState({ ...formState, image: e.target.value })
-          }
-        />
-      </div>
-
-      <button type="submit" className={css.submitBtn}>
-        {selectedCategory ? "Оновити категорію" : "Додати категорію"}
-      </button>
     </form>
   );
 }

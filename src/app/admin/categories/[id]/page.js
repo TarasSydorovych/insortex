@@ -53,68 +53,68 @@
 //   );
 // }
 "use client";
+
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useParams, useRouter } from "next/navigation";
+import AdminPageHeader from "../../../components/admin/AdminPageHeader";
 import CategoryForm from "../../../components/admin/category/categoryForm";
 import css from "../../../components/admin/admin.module.css";
-import { useRouter } from "next/navigation";
-import "../../../components/font/FuturaPT/stylesheet.css";
-import "../../../components/font/monrope/stylesheet.css";
-import BackMenu from "../../../components/admin/backMenu";
 
-export default function EditCategoryPage({ params }) {
-  const { id } = params;
-  const [category, setCategory] = useState(null);
+export default function EditCategoryPage() {
+  const { id } = useParams();
   const router = useRouter();
-  const [categories, setCategories] = useState([]);
+  const [record, setRecord] = useState(null);
+  const [error, setError] = useState(null);
 
-  // Завантаження поточної категорії для редагування
-  const fetchCategory = async () => {
-    try {
-      const res = await axios.get(`/api/category?id=${id}`);
-      setCategory(res.data); // Зберігаємо дані категорії у стані
-    } catch (error) {
-      console.error("Error fetching category", error);
-    }
-  };
-
-  // Завантаження всіх категорій для вибору батьківської
-  const fetchCategories = async () => {
-    try {
-      const res = await axios.get("/api/category");
-      setCategories(res.data); // Зберігаємо всі категорії у стані
-    } catch (error) {
-      console.error("Error fetching categories", error);
-    }
-  };
-
-  // Викликаємо функції завантаження даних при монтуванні компонента
   useEffect(() => {
-    fetchCategory();
-    fetchCategories();
+    const controller = new AbortController();
+    const { signal } = controller;
+    Promise.all([
+      axios.get("/api/category", { params: { id }, signal }),
+      axios.get("/api/category", { signal }),
+    ])
+      .then(([category, categories]) => {
+        setRecord({ id, category: category.data, categories: categories.data });
+      })
+      .catch((error) => {
+        if (!signal.aborted) {
+          console.error("Помилка завантаження категорії:", error);
+          setError({
+            id,
+            text:
+              error.response?.status === 404
+                ? "Категорію не знайдено."
+                : "Не вдалося завантажити категорію.",
+          });
+        }
+      });
+    return () => controller.abort();
   }, [id]);
 
   return (
-    <div className={css.wrapAllAdmin}>
-      <BackMenu />
-      <div className={css.wrapCategoryAdm}>
-        <div className={css.wrapMainButton}>
-          <h1 className={css.enterH1}>Редагувати категорію</h1>
-          <button
-            className={css.enterButtonInNew}
-            onClick={() => router.push("/admin/categories")}
-          >
-            Назад
-          </button>
-        </div>
-        {category && (
-          <CategoryForm
-            selectedCategory={category}
-            categories={categories}
-            fetchCategories={() => router.push("/admin/categories")}
-          />
-        )}
-      </div>
-    </div>
+    <>
+      <AdminPageHeader
+        section="categories"
+        title="Редагувати категорію"
+        editor
+      />
+      {error?.id === id ? (
+        <p className={`${css.messagePanel} ${css.errorMessage}`} role="alert">
+          {error.text}
+        </p>
+      ) : record?.id !== id ? (
+        <p className={css.messagePanel} role="status">
+          Завантажуємо категорію…
+        </p>
+      ) : (
+        <CategoryForm
+          key={id}
+          selectedCategory={record.category}
+          categories={record.categories}
+          fetchCategories={() => router.push("/admin/categories")}
+        />
+      )}
+    </>
   );
 }

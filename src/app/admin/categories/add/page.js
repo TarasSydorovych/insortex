@@ -1,49 +1,53 @@
 "use client";
-import { useRouter } from "next/navigation";
+
+import { useCallback, useEffect, useState } from "react";
+import axios from "axios";
+import AdminPageHeader from "../../../components/admin/AdminPageHeader";
 import CategoryForm from "../../../components/admin/category/categoryForm";
 import css from "../../../components/admin/admin.module.css";
-import BackMenu from "../../../components/admin/backMenu";
-import { useEffect, useState } from "react";
-import axios from "axios"; // Не забудь імпорт axios
 
 export default function AddCategoryPage() {
-  const router = useRouter();
-  const [categories, setCategories] = useState([]);
+  const [categories, setCategories] = useState(null);
+  const [error, setError] = useState("");
 
-  // Функція для завантаження категорій
-  const fetchCategories = async () => {
+  const fetchCategories = useCallback(async (signal) => {
     try {
-      const res = await axios.get("/api/category");
-      setCategories(res.data); // Зберігаємо масив категорій
+      const { data } = await axios.get("/api/category", { signal });
+      setCategories(data);
+      setError("");
     } catch (error) {
-      console.error("Error fetching categories", error);
+      if (!signal?.aborted) {
+        console.error("Помилка завантаження категорій:", error);
+        setError("Не вдалося завантажити категорії.");
+      }
     }
-  };
-
-  // Викликаємо fetchCategories при завантаженні компонента
-  useEffect(() => {
-    fetchCategories();
   }, []);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchCategories(controller.signal);
+    return () => controller.abort();
+  }, [fetchCategories]);
+
   return (
-    <div className={css.wrapAllAdmin}>
-      <BackMenu />
-      <div className={css.wrapCategoryAdm}>
-        <div className={css.wrapMainButton}>
-          <h1 className={css.enterH1}>Додати нову категорію</h1>
-          <button
-            className={css.enterButtonInNew}
-            onClick={() => router.push("/admin/categories")}
-          >
-            Назад
-          </button>
-        </div>
-        {/* Передаємо завантажені категорії у форму */}
+    <>
+      <AdminPageHeader section="categories" title="Додати категорію" editor />
+      {error && (
+        <p className={`${css.messagePanel} ${css.errorMessage}`} role="alert">
+          {error}
+        </p>
+      )}
+      {!error && !categories && (
+        <p className={css.messagePanel} role="status">
+          Завантажуємо категорії…
+        </p>
+      )}
+      {categories && (
         <CategoryForm
           categories={categories}
           fetchCategories={fetchCategories}
         />
-      </div>
-    </div>
+      )}
+    </>
   );
 }

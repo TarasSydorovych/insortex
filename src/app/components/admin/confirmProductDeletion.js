@@ -8,7 +8,7 @@ export async function confirmProductDeletion(product, onRemove) {
     text: "«" + name + "» буде видалено назавжди.",
     icon: "warning",
     showCancelButton: true,
-    confirmButtonColor: "#d33",
+    confirmButtonColor: "#972f30",
     confirmButtonText: "Видалити",
     cancelButtonText: "Скасувати",
     showLoaderOnConfirm: true,

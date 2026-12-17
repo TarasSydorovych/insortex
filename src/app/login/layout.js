@@ -1,13 +1,15 @@
-// src/app/layout.js
+import adminFont from "../components/admin/adminFont";
+import css from "../components/admin/admin.module.css";
+
 export const metadata = {
-  title: "Your App Title",
-  description: "Your App Description",
+  title: "Вхід до адмінпанелі INSORTEX",
+  robots: { index: false, follow: false },
 };
 
-export default function RootLayout({ children }) {
+export default function LoginLayout({ children }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="uk">
+      <body className={`${adminFont.className} ${css.theme}`}>{children}</body>
     </html>
   );
 }

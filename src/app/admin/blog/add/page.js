@@ -4,13 +4,10 @@ import axios from "axios";
 import { storage } from "../../../../lib/firebase";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import Swal from "sweetalert2";
-import dynamic from "next/dynamic";
+import AdminRichText from "../../../components/admin/AdminRichText";
 import css from "../../../components/admin/styles/addStyle.module.css";
-import BackMenu from "../../../components/admin/backMenu";
-
-// Динамічний імпорт ReactQuill без SSR
-const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
-import "react-quill/dist/quill.snow.css";
+import AdminPageHeader from "../../../components/admin/AdminPageHeader";
+import admin from "../../../components/admin/admin.module.css";
 
 // Налаштування інструментів панелі
 const modules = {
@@ -156,88 +153,113 @@ export default function AddWork() {
   };
 
   return (
-    <div className={css.wrapAllAdmin}>
-      <BackMenu />
-      <div className={css.wrapCategoryAdm}>
-        <h1 className={css.enterH1}>Додати нову статтю</h1>
-        <form onSubmit={handleSubmit} className={css.productForm}>
-          {["en", "pl", "ru", "ua"].map((lang) => (
-            <div key={lang} className={css.formGroup}>
-              <h2 className={css.productLabel}>
+    <>
+      <AdminPageHeader section="blog" title="Додати статтю" editor />
+      <form
+        onSubmit={handleSubmit}
+        className={css.productForm}
+        aria-busy={loading}
+      >
+        <div className={admin.fieldGrid}>
+          {["ua", "en", "pl", "ru"].map((lang) => (
+            <section key={lang} className={css.translation}>
+              <h2>
                 {lang === "en"
                   ? "Англійська версія"
                   : lang === "pl"
-                  ? "Польська версія"
-                  : lang === "ru"
-                  ? "Російська версія"
-                  : "Українська версія"}
+                    ? "Польська версія"
+                    : lang === "ru"
+                      ? "Російська версія"
+                      : "Українська версія"}
               </h2>
-              <input
-                type="text"
-                placeholder={`Title (${lang.toUpperCase()})`}
-                value={workData.translations[lang].title}
-                onChange={(e) => handleInputChange(e, lang, "title")}
-                required
-                className={css.productInput}
-              />
-              <input
-                type="text"
-                placeholder={`SEO Title (${lang.toUpperCase()})`}
-                value={workData.translations[lang].seotitle}
-                onChange={(e) => handleInputChange(e, lang, "seotitle")}
-                required
-                className={css.productInput}
-              />
-              <input
-                type="text"
-                placeholder={`SEO Description (${lang.toUpperCase()})`}
-                value={workData.translations[lang].seodescription}
-                onChange={(e) => handleInputChange(e, lang, "seodescription")}
-                required
-                className={css.productInput}
-              />
-              <textarea
-                placeholder={`Short Description (${lang.toUpperCase()})`}
-                value={workData.translations[lang].shortDescription}
-                onChange={(e) => handleInputChange(e, lang, "shortDescription")}
-                required
-                className={css.productTextarea}
-              />
-              <h3 className={css.productLabel}>
-                Довгий опис ({lang.toUpperCase()})
-              </h3>
-              <ReactQuill
-                className={css.productQuill}
-                theme="snow"
-                value={workData.translations[lang].longDescription}
-                onChange={(value) => handleQuillChange(value, lang)}
-                modules={modules}
-              />
-            </div>
+              <div>
+                <label htmlFor={"publication-title-" + lang}>Назва</label>
+                <input
+                  id={"publication-title-" + lang}
+                  type="text"
+                  value={workData.translations[lang].title}
+                  onChange={(e) => handleInputChange(e, lang, "title")}
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor={"publication-seo-title-" + lang}>
+                  SEO-заголовок
+                </label>
+                <input
+                  id={"publication-seo-title-" + lang}
+                  type="text"
+                  value={workData.translations[lang].seotitle}
+                  onChange={(e) => handleInputChange(e, lang, "seotitle")}
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor={"publication-seo-description-" + lang}>
+                  SEO опис
+                </label>
+                <input
+                  id={"publication-seo-description-" + lang}
+                  type="text"
+                  value={workData.translations[lang].seodescription}
+                  onChange={(e) => handleInputChange(e, lang, "seodescription")}
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor={"publication-short-" + lang}>
+                  Короткий опис
+                </label>
+                <textarea
+                  id={"publication-short-" + lang}
+                  value={workData.translations[lang].shortDescription}
+                  onChange={(e) =>
+                    handleInputChange(e, lang, "shortDescription")
+                  }
+                  required
+                />
+              </div>
+              <div role="group" aria-labelledby={"publication-long-" + lang}>
+                <h3 id={"publication-long-" + lang}>Довгий опис</h3>
+                <AdminRichText
+                  theme="snow"
+                  value={workData.translations[lang].longDescription}
+                  onChange={(value) => handleQuillChange(value, lang)}
+                  modules={modules}
+                />
+              </div>
+            </section>
           ))}
+        </div>
 
-          <div className={css.formGroupFull}>
-            <h2 className={css.productLabel}>Додаткові дані</h2>
+        <section className={css.media}>
+          <h2>Зображення та відео</h2>
+          <div className={admin.field}>
+            <label htmlFor="publication-video">
+              Ідентифікатор відео YouTube
+            </label>
             <input
               type="text"
-              placeholder="Video ID"
+              id="publication-video"
               value={workData.videoId}
               onChange={(e) =>
                 setWorkData({ ...workData, videoId: e.target.value })
               }
               required
-              className={css.productInput}
             />
-
-            <h2 className={css.productLabel}>Фото</h2>
+          </div>
+          <div className={admin.field}>
+            <label htmlFor="publication-photos">Фото</label>
             <input
+              id="publication-photos"
               type="file"
               multiple
               onChange={handlePhotoChange}
               required
-              className={css.productFileInput}
             />
+          </div>
 
+          {selectedPhotos.length > 0 && (
             <div className={css.selectedPhotosContainer}>
               {selectedPhotos.map((photo, index) => (
                 <div key={index} className={css.photoWrapper}>
@@ -247,12 +269,13 @@ export default function AddWork() {
                         ? photo
                         : URL.createObjectURL(photo)
                     }
-                    alt={`Selected ${index + 1}`}
+                    alt={`Фото ${index + 1}`}
                     className={css.photoPreview}
                   />
                   <button
                     type="button"
                     className={css.deletePhotoButton}
+                    aria-label={`Видалити фото ${index + 1}`}
                     onClick={() => handleRemovePhoto(index)}
                   >
                     &times;
@@ -260,13 +283,15 @@ export default function AddWork() {
                 </div>
               ))}
             </div>
-          </div>
+          )}
+        </section>
 
+        <div className={admin.formActions}>
           <button type="submit" disabled={loading} className={css.submitButton}>
-            {loading ? "Додавання..." : "Додати роботу"}
+            {loading ? "Додавання..." : "Додати статтю"}
           </button>
-        </form>
-      </div>
-    </div>
+        </div>
+      </form>
+    </>
   );
 }

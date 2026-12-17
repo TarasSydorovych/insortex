@@ -41,51 +41,49 @@
 //   );
 // }
 import axios from "axios";
-import css from "../admin.module.css";
+import Swal from "sweetalert2";
+import AdminRecords from "../AdminRecords";
 
 export default function CategoryList({
   categories,
-  onEditCategory,
+  status,
+  error,
   fetchCategories,
 }) {
-  const handleDelete = async (id) => {
-    if (confirm("Ви впевнені, що хочете видалити цю категорію?")) {
-      await axios.delete(`/api/category?id=${id}`);
+  async function handleDelete(id) {
+    const category = categories.find((category) => category._id === id);
+    const { isConfirmed } = await Swal.fire({
+      title: "Видалити категорію?",
+      text: category?.name?.ua,
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#972f30",
+      confirmButtonText: "Видалити",
+      cancelButtonText: "Скасувати",
+    });
+    if (!isConfirmed) return;
+
+    try {
+      await axios.delete("/api/category", { params: { id } });
       fetchCategories();
+    } catch (error) {
+      Swal.fire("Помилка", "Не вдалося видалити категорію.", "error");
     }
-  };
+  }
 
   return (
-    <table className={css.wrapTableAll}>
-      <thead>
-        <tr className={css.tableHeader}>
-          <th className={css.tableHeaderCell}>Назва (UA)</th>
-          <th className={css.tableHeaderCell}>Назва (EN)</th>
-          <th className={css.tableHeaderCell}>Дії</th>
-        </tr>
-      </thead>
-      <tbody>
-        {categories.map((category) => (
-          <tr key={category._id} className={css.tableRow}>
-            <td className={css.tableCell}>{category.name.ua}</td>
-            <td className={css.tableCell}>{category.name.en}</td>
-            <td className={css.tableCell}>
-              <button
-                className={css.editButton}
-                onClick={() => onEditCategory(category._id)}
-              >
-                Редагувати
-              </button>
-              <button
-                className={css.deleteButton}
-                onClick={() => handleDelete(category._id)}
-              >
-                Видалити
-              </button>
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <AdminRecords
+      title="Категорії"
+      detailLabel="Назва (EN)"
+      status={status}
+      error={error}
+      onDelete={handleDelete}
+      rows={categories.map((category) => ({
+        id: category._id,
+        name: category.name?.ua || "Категорія без назви",
+        href: "/admin/categories/" + category._id,
+        detail: category.name?.en,
+      }))}
+    />
   );
 }

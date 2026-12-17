@@ -515,16 +515,14 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import axios from "axios";
-import dynamic from "next/dynamic";
+import AdminRichText from "../../../../components/admin/AdminRichText";
 import { useRouter, useParams } from "next/navigation";
 import styles from "../../../../components/admin/styles/addStyle.module.css";
 import Swal from "sweetalert2";
-import BackMenu from "../../../../components/admin/backMenu";
+import AdminPageHeader from "../../../../components/admin/AdminPageHeader";
+import admin from "../../../../components/admin/admin.module.css";
 import { storage } from "../../../../../lib/firebase";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
-import "react-quill/dist/quill.snow.css";
-
-const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 
 const modules = {
   toolbar: [
@@ -816,237 +814,297 @@ export default function EditProductPage() {
   };
 
   return (
-    <div className={styles.wrapAllAdmin}>
-      <BackMenu />
-      <div className={styles.wrapCategoryAdm}>
-        <h1 className={styles.enterH1}>Редагувати продукт</h1>
-        {loadError ? <p role="alert">{loadError}</p> : formState?._id !== id ? (
-          <p role="status">Завантаження товару…</p>
-        ) : (
-        <form key={id} onSubmit={handleSubmit} className={styles.productForm} aria-busy={busy}>
-          {languages.map((lang) => (
-            <div key={lang} className={styles.formGroup}>
-              <label className={styles.productLabel}>
-                Назва продукту ({lang.toUpperCase()})
-              </label>
-              <input
-                type="text"
-                className={styles.productInput}
-                value={formState.name?.[lang] ?? ""}
-                readOnly={saving}
-                onChange={(e) => updateTranslation("name", lang, e.target.value)}
-                required
-              />
-            </div>
-          ))}
-
-          {languages.map((lang) => (
-            <div key={lang} className={styles.formGroup}>
-              <label className={styles.productLabel}>
-                Короткий опис ({lang.toUpperCase()})
-              </label>
-              <textarea
-                className={styles.productTextarea}
-                value={formState.shortDescription?.[lang] ?? ""}
-                readOnly={saving}
-                onChange={(e) => updateTranslation("shortDescription", lang, e.target.value)}
-              />
-            </div>
-          ))}
-
-          {languages.map((lang) => (
-            <div key={lang} className={styles.formGroup}>
-              <label className={styles.productLabel}>
-                Довгий опис ({lang.toUpperCase()})
-              </label>
-              <ReactQuill
-                className={styles.productQuill}
-                defaultValue={formState.longDescription?.[lang] ?? ""}
-                readOnly={saving}
-                onChange={(value, _delta, source, editor) => {
-                  if (source === "user") {
-                    updateTranslation("longDescription", lang, editor.getLength() <= 1 ? "" : value);
-                  }
-                }}
-                modules={modules}
-                theme="snow"
-              />
-            </div>
-          ))}
-
-          {languages.map((lang) => (
-            <div key={lang} className={styles.formGroup}>
-              <label className={styles.productLabel}>
-                SEO Title ({lang.toUpperCase()})
-              </label>
-              <input
-                type="text"
-                className={styles.productInput}
-                value={formState.seotitle?.[lang] ?? ""}
-                readOnly={saving}
-                onChange={(e) => updateTranslation("seotitle", lang, e.target.value)}
-              />
-            </div>
-          ))}
-
-          {languages.map((lang) => (
-            <div key={lang} className={styles.formGroup}>
-              <label className={styles.productLabel}>
-                SEO Опис ({lang.toUpperCase()})
-              </label>
-              <textarea
-                className={styles.productTextarea}
-                value={formState.seodescriptions?.[lang] ?? ""}
-                readOnly={saving}
-                onChange={(e) => updateTranslation("seodescriptions", lang, e.target.value)}
-              />
-            </div>
-          ))}
-
-          {/* <div className={styles.formGroup}>
-            <label className={styles.productLabel}>Зображення продукту</label>
-            <input
-              type="file"
-              multiple
-              className={styles.productFileInput}
-              onChange={handleImageChange}
-            />
-            {formState.images.length > 0 && (
-              <ul className={styles.imagesList}>
-                {formState.images.map((url, index) => (
-                  <li key={index} className={styles.imageItem}>
-                    <img
-                      src={url}
-                      alt={`Зображення ${index + 1}`}
-                      width={100}
-                    />
-                    <button
-                      type="button"
-                      className={styles.removeButton}
-                      onClick={() => removeImage(index)}
-                    >
-                      Видалити
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div> */}
-          <div className={styles.formGroup}>
-            <label className={styles.productLabel}>Зображення продукту</label>
-            <input
-              type="file"
-              multiple
-              disabled={busy}
-              accept="image/*"
-              className={styles.productFileInput}
-              onChange={handleImageChange}
-            />
-            {formState.images.length > 0 && (
-              <ul className={styles.imagesList}>
-                {formState.images.map((url, index) => (
-                  <li key={index} className={styles.imageItem}>
-                    <img
-                      src={url}
-                      alt={`Зображення ${index + 1}`}
-                      width={100}
-                    />
-
-                    <button
-                      type="button"
-                      className={styles.removeButton}
-                      disabled={busy}
-                      onClick={() => removeImage(index)}
-                    >
-                      Видалити
-                    </button>
-
-                    <button
-                      type="button"
-                      className={styles.removeButton}
-                      disabled={busy}
-                      onClick={() => handleReplaceImage(index)}
-                    >
-                      Заміна
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          <div className={styles.formGroup}>
-            <label className={styles.productLabel}>Файл 3D моделі</label>
-            <input
-              type="file"
-              disabled={saving}
-              className={styles.productFileInput}
-              onChange={handle3DModelChange}
-            />
-            {formState.model3dFile && (
-              <div className={styles.modelFile}>
-                <span>{formState.model3dFile.name}</span>
-                <button
-                  type="button"
-                  className={styles.removeButton}
-                  disabled={saving}
-                  onClick={remove3DModel}
-                >
-                  Видалити файл
-                </button>
-              </div>
-            )}
-          </div>
-
-          <div className={styles.formGroup}>
-            <label className={styles.productLabel}>Категорія</label>
-            <select
-              className={styles.productSelect}
-              value={formState.category}
-              disabled={saving}
-              onChange={(e) => {
-                const category = e.target.value;
-                setFormState(current => ({ ...current, category }));
-              }}
-              required
-            >
-              <option value="">Оберіть категорію</option>
-              {categories.map((category) => (
-                <option key={category._id} value={category._id}>
-                  {category.name.ua}
-                </option>
+    <>
+      <AdminPageHeader section="products" title="Редагувати товар" editor />
+      {loadError ? (
+        <p
+          className={`${admin.messagePanel} ${admin.errorMessage}`}
+          role="alert"
+        >
+          {loadError}
+        </p>
+      ) : formState?._id !== id ? (
+        <p className={admin.messagePanel} role="status">
+          Завантажуємо товар…
+        </p>
+      ) : (
+        <form
+          key={id}
+          onSubmit={handleSubmit}
+          className={styles.productForm}
+          aria-busy={busy}
+        >
+          <section className={admin.formSection}>
+            <h2>Опис товару</h2>
+            <div className={admin.fieldGrid}>
+              {languages.map((lang) => (
+                <div key={lang} className={styles.formGroup}>
+                  <label
+                    className={styles.productLabel}
+                    htmlFor={"name-" + lang}
+                  >
+                    Назва товару ({lang.toUpperCase()})
+                  </label>
+                  <input
+                    id={"name-" + lang}
+                    type="text"
+                    value={formState.name?.[lang] ?? ""}
+                    readOnly={saving}
+                    onChange={(e) =>
+                      updateTranslation("name", lang, e.target.value)
+                    }
+                    required
+                  />
+                </div>
               ))}
-            </select>
-          </div>
 
-          <div className={styles.formGroup}>
-            <label className={styles.productLabel}>Характеристики</label>
-            {formState.characteristics.map((characteristic, index) => (
-              <div key={index} className={styles.characteristicRow}>
-                {languages.map((lang) => (
-                  <div key={lang} className={styles.characteristicInput}>
-                    <label>Назва характеристики ({lang.toUpperCase()})</label>
-                    <input
-                      type="text"
-                      className={styles.productInput}
-                      value={characteristic.title?.[lang] ?? ""}
-                      readOnly={saving}
-                      onChange={(e) =>
-                        handleCharacteristicChange(index, lang, e.target.value)
-                      }
-                    />
-                  </div>
-                ))}
-                <button
-                  type="button"
-                  className={styles.removeButton}
-                  disabled={saving}
-                  onClick={() => removeCharacteristic(index)}
+              {languages.map((lang) => (
+                <div key={lang} className={styles.formGroup}>
+                  <label
+                    className={styles.productLabel}
+                    htmlFor={"short-" + lang}
+                  >
+                    Короткий опис ({lang.toUpperCase()})
+                  </label>
+                  <textarea
+                    id={"short-" + lang}
+                    value={formState.shortDescription?.[lang] ?? ""}
+                    readOnly={saving}
+                    onChange={(e) =>
+                      updateTranslation(
+                        "shortDescription",
+                        lang,
+                        e.target.value,
+                      )
+                    }
+                  />
+                </div>
+              ))}
+
+              {languages.map((lang) => (
+                <div
+                  key={lang}
+                  className={styles.formGroup}
+                  role="group"
+                  aria-labelledby={"long-" + lang}
                 >
-                  Видалити характеристику
-                </button>
+                  <span className={styles.productLabel} id={"long-" + lang}>
+                    Довгий опис ({lang.toUpperCase()})
+                  </span>
+                  <AdminRichText
+                    defaultValue={formState.longDescription?.[lang] ?? ""}
+                    readOnly={saving}
+                    onChange={(value, _delta, source, editor) => {
+                      if (source === "user") {
+                        updateTranslation(
+                          "longDescription",
+                          lang,
+                          editor.getLength() <= 1 ? "" : value,
+                        );
+                      }
+                    }}
+                    modules={modules}
+                    theme="snow"
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+          <section className={admin.formSection}>
+            <h2>SEO</h2>
+            <div className={admin.fieldGrid}>
+              {languages.map((lang) => (
+                <div key={lang} className={styles.formGroup}>
+                  <label
+                    className={styles.productLabel}
+                    htmlFor={"seo-title-" + lang}
+                  >
+                    SEO-заголовок ({lang.toUpperCase()})
+                  </label>
+                  <input
+                    id={"seo-title-" + lang}
+                    type="text"
+                    value={formState.seotitle?.[lang] ?? ""}
+                    readOnly={saving}
+                    onChange={(e) =>
+                      updateTranslation("seotitle", lang, e.target.value)
+                    }
+                  />
+                </div>
+              ))}
+
+              {languages.map((lang) => (
+                <div key={lang} className={styles.formGroup}>
+                  <label
+                    className={styles.productLabel}
+                    htmlFor={"seo-description-" + lang}
+                  >
+                    SEO опис ({lang.toUpperCase()})
+                  </label>
+                  <textarea
+                    id={"seo-description-" + lang}
+                    value={formState.seodescriptions?.[lang] ?? ""}
+                    readOnly={saving}
+                    onChange={(e) =>
+                      updateTranslation("seodescriptions", lang, e.target.value)
+                    }
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+          <section className={admin.formSection}>
+            <h2>Зображення, категорія та відео</h2>
+            <div className={admin.fieldGrid}>
+              <div className={styles.formGroup}>
+                <label className={styles.productLabel} htmlFor="product-images">
+                  Зображення товару
+                </label>
+                <input
+                  id="product-images"
+                  type="file"
+                  multiple
+                  disabled={busy}
+                  accept="image/*"
+                  onChange={handleImageChange}
+                />
+                {formState.images.length > 0 && (
+                  <ul className={styles.imagesList}>
+                    {formState.images.map((url, index) => (
+                      <li key={index} className={styles.imageItem}>
+                        <img
+                          src={url}
+                          alt={`Зображення ${index + 1}`}
+                          width={100}
+                        />
+
+                        <button
+                          type="button"
+                          className={styles.removeButton}
+                          disabled={busy}
+                          onClick={() => removeImage(index)}
+                        >
+                          Видалити
+                        </button>
+
+                        <button
+                          type="button"
+                          className={styles.addButton}
+                          disabled={busy}
+                          onClick={() => handleReplaceImage(index)}
+                        >
+                          Замінити
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
-            ))}
+
+              <div className={styles.formGroup}>
+                <label className={styles.productLabel} htmlFor="product-model">
+                  Файл 3D-моделі
+                </label>
+                <input
+                  id="product-model"
+                  type="file"
+                  disabled={saving}
+                  onChange={handle3DModelChange}
+                />
+                {formState.model3dFile && (
+                  <div className={styles.modelFile}>
+                    <span>{formState.model3dFile.name}</span>
+                    <button
+                      type="button"
+                      className={styles.removeButton}
+                      disabled={saving}
+                      onClick={remove3DModel}
+                    >
+                      Видалити файл
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className={styles.formGroup}>
+                <label
+                  className={styles.productLabel}
+                  htmlFor="product-category"
+                >
+                  Категорія
+                </label>
+                <select
+                  id="product-category"
+                  value={formState.category}
+                  disabled={saving}
+                  onChange={(e) => {
+                    const category = e.target.value;
+                    setFormState((current) => ({ ...current, category }));
+                  }}
+                  required
+                >
+                  <option value="">Оберіть категорію</option>
+                  {categories.map((category) => (
+                    <option key={category._id} value={category._id}>
+                      {category.name.ua}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className={styles.formGroup}>
+                <label className={styles.productLabel} htmlFor="product-video">
+                  Посилання на відео YouTube
+                </label>
+                <input
+                  id="product-video"
+                  type="text"
+                  value={formState.videoUrl ?? ""}
+                  readOnly={saving}
+                  onChange={(e) => {
+                    const videoUrl = e.target.value;
+                    setFormState((current) => ({ ...current, videoUrl }));
+                  }}
+                />
+              </div>
+            </div>
+          </section>
+          <section className={admin.formSection}>
+            <h2>Характеристики</h2>
+            <div>
+              {formState.characteristics.map((characteristic, index) => (
+                <div key={index} className={styles.characteristicRow}>
+                  {languages.map((lang) => (
+                    <div key={lang} className={styles.characteristicInput}>
+                      <label htmlFor={"spec-" + index + "-" + lang}>
+                        Назва характеристики ({lang.toUpperCase()})
+                      </label>
+                      <input
+                        id={"spec-" + index + "-" + lang}
+                        type="text"
+                        value={characteristic.title?.[lang] ?? ""}
+                        readOnly={saving}
+                        onChange={(e) =>
+                          handleCharacteristicChange(
+                            index,
+                            lang,
+                            e.target.value,
+                          )
+                        }
+                      />
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    className={styles.removeButton}
+                    disabled={saving}
+                    onClick={() => removeCharacteristic(index)}
+                  >
+                    Видалити характеристику
+                  </button>
+                </div>
+              ))}
+            </div>
             <button
               type="button"
               className={styles.addButton}
@@ -1055,30 +1113,18 @@ export default function EditProductPage() {
             >
               Додати характеристику
             </button>
+          </section>
+          <div className={admin.formActions}>
+            <button
+              type="submit"
+              className={styles.submitButton}
+              disabled={busy}
+            >
+              Зберегти зміни
+            </button>
           </div>
-
-          <div className={styles.formGroup}>
-            <label className={styles.productLabel}>
-              Посилання на YouTube відео
-            </label>
-            <input
-              type="text"
-              className={styles.productInput}
-              value={formState.videoUrl ?? ""}
-              readOnly={saving}
-              onChange={(e) => {
-                const videoUrl = e.target.value;
-                setFormState(current => ({ ...current, videoUrl }));
-              }}
-            />
-          </div>
-
-          <button type="submit" className={styles.submitButton} disabled={busy}>
-            Оновити продукт
-          </button>
         </form>
-        )}
-      </div>
-    </div>
+      )}
+    </>
   );
 }

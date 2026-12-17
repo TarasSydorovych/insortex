@@ -48,57 +48,43 @@
 //   );
 // }
 "use client";
-import { useEffect, useState } from "react";
+
+import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
-import { useRouter } from "next/navigation";
+import AdminPageHeader from "../../components/admin/AdminPageHeader";
 import CategoryList from "../../components/admin/category/categoryList";
-import css from "../../components/admin/admin.module.css";
-import BackMenu from "../../components/admin/backMenu";
-import "../../components/font/FuturaPT/stylesheet.css";
-import "../../components/font/monrope/stylesheet.css";
+
 export default function CategoriesPage() {
   const [categories, setCategories] = useState([]);
-  const router = useRouter();
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const [selectedCategory, setSelectedCategory] = useState(null);
-
-  const fetchCategories = async () => {
+  const fetchCategories = useCallback(async () => {
+    setError("");
     try {
-      const res = await axios.get("/api/category");
-      setCategories(res.data);
+      const { data } = await axios.get("/api/category");
+      setCategories(data);
     } catch (error) {
-      console.error("Error fetching categories", error);
+      console.error("Помилка завантаження категорій:", error);
+      setError("Не вдалося завантажити категорії.");
+    } finally {
+      setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchCategories();
-  }, []);
-
-  const handleAddCategory = () => {
-    router.push("/admin/categories/add");
-  };
-
-  const handleEditCategory = (categoryId) => {
-    router.push(`/admin/categories/${categoryId}`);
-  };
+  }, [fetchCategories]);
 
   return (
-    <div className={css.wrapAllAdmin}>
-      <BackMenu />
-      <div className={css.wrapCategoryAdm}>
-        <div className={css.wrapMainButton}>
-          <h1 className={css.enterH1}>Керування категоріями</h1>
-          <button className={css.enterButtonInNew} onClick={handleAddCategory}>
-            Додати категорію
-          </button>
-        </div>
-        <CategoryList
-          categories={categories}
-          onEditCategory={handleEditCategory}
-          fetchCategories={fetchCategories}
-        />{" "}
-      </div>
-    </div>
+    <>
+      <AdminPageHeader section="categories" />
+      <CategoryList
+        categories={categories}
+        status={loading ? "loading" : undefined}
+        error={error}
+        fetchCategories={fetchCategories}
+      />
+    </>
   );
 }

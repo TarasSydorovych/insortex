@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { auth } from "../../lib/firebase";
 import { onAuthStateChanged } from "firebase/auth";
 
-export default function ProtectedRoute({ children }) {
+export default function ProtectedRoute({ children, fallback }) {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
   const router = useRouter();
@@ -33,7 +33,7 @@ export default function ProtectedRoute({ children }) {
     return () => unsubscribe();
   }, [router]);
 
-  if (loading) return <div>Завантаження...</div>;
+  if (loading) return fallback ?? <div>Завантаження...</div>;
 
   return user ? children : null;
 }
