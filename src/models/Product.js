@@ -61,6 +61,9 @@ const ProductSchema = new Schema({
   model3dFile: { type: String }, // Посилання на файл 3D моделі (необов'язкове)
 
   category: { type: mongoose.Types.ObjectId, ref: "Category" }, // Зв'язок з категорією (необов'язкове)
+
+  // Omitted on older records. An empty selection removes all collection placements.
+  catalogPlacements: { type: [String], default: undefined },
 });
 
 export const Product = models?.Product || model("Product", ProductSchema);

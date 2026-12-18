@@ -48,6 +48,7 @@ export const inspectionConveyors = [
 export const berryGroups = [
   {
     id: "raspberry",
+    names: { ua: "Малина", en: "Raspberries", pl: "Maliny", ru: "Малина" },
     slugs: { ua: "malyna", en: "raspberries", pl: "maliny", ru: "malina" },
     productIds: [
       equipment.raspberryScreen,
@@ -64,6 +65,7 @@ export const berryGroups = [
   },
   {
     id: "blueberry",
+    names: { ua: "Лохина", en: "Blueberries", pl: "Borówka amerykańska", ru: "Голубика" },
     slugs: { ua: "lokhyna", en: "blueberries", pl: "borowki-amerykanskie", ru: "golubika" },
     productIds: [
       equipment.blueberryLine,
@@ -75,6 +77,7 @@ export const berryGroups = [
   },
   {
     id: "seaBuckthorn",
+    names: { ua: "Обліпиха", en: "Sea buckthorn", pl: "Rokitnik", ru: "Облепиха" },
     slugs: { ua: "oblipykha", en: "sea-buckthorn", pl: "rokitnik", ru: "oblepikha" },
     productIds: [
       equipment.binTipper,
@@ -95,6 +98,12 @@ export const berryGroups = [
   },
   {
     id: "mixedBerries",
+    names: {
+      ua: "Бузина, чорниця та журавлина",
+      en: "Elderberries, bilberries and cranberries",
+      pl: "Czarny bez, jagody leśne i żurawina",
+      ru: "Бузина, черника и клюква",
+    },
     slugs: { ua: "buzyna-chornytsya-zhuravlyna", en: "elderberries-bilberries-cranberries", pl: "czarny-bez-jagody-zurawina", ru: "buzina-chernika-klyukva" },
     productIds: [
       equipment.vibratingWinnower,
@@ -114,6 +123,7 @@ export const berryGroups = [
   },
   {
     id: "strawberry",
+    names: { ua: "Полуниця", en: "Strawberries", pl: "Truskawki", ru: "Клубника" },
     slugs: { ua: "polunytsya", en: "strawberries", pl: "truskawki", ru: "klubnika" },
     productIds: [
       equipment.bubbleWasher,
@@ -126,6 +136,7 @@ export const berryGroups = [
   },
   {
     id: "cherry",
+    names: { ua: "Вишня", en: "Sour cherries", pl: "Wiśnie", ru: "Вишня" },
     slugs: { ua: "vyshnya", en: "sour-cherries", pl: "wisnie", ru: "vishnya" },
     productIds: [
       ...inspectionConveyors,
@@ -134,6 +145,14 @@ export const berryGroups = [
 ];
 
 export const berryCategory = {
+  id: "berries",
+  names: {
+    ua: "Обладнання для переробки ягід",
+    en: "Berry processing equipment",
+    pl: "Maszyny do przetwórstwa owoców jagodowych",
+    ru: "Оборудование для переработки ягод",
+  },
+  groups: berryGroups,
   updatedAt: "2026-12-01",
   image: "/static/home-refresh/berries-v2.jpg",
   slugs: {
@@ -188,9 +207,4 @@ export function berryPath(lng, group) {
 
 export function berryPaths(group) {
   return Object.fromEntries(Object.keys(berryCategory.slugs).map(lng => [lng, "/" + lng + berryPath(lng, group)]));
-}
-
-export function berryProducts(products, group = berryCategory) {
-  const byId = new Map(products.map(product => [String(product._id), product]));
-  return group.productIds.flatMap(id => byId.has(id) ? [byId.get(id)] : []);
 }

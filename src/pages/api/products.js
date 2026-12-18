@@ -2,15 +2,22 @@ import { mongooseConnect } from "../../lib/mongoose";
 import { publishedProductFilter } from "../../lib/publishedCatalog";
 import { Product } from "../../models/Product";
 import { languages } from "../../app/i18n/settings";
+import { validCatalogPlacements } from "../../app/components/main/homeRefresh/equipmentData";
 
 const translatedFields = ["name", "shortDescription", "longDescription", "seotitle", "seodescriptions", "seoText"];
-const otherFields = ["images", "characteristics", "videoUrl", "model3dFile", "category"];
+const otherFields = ["images", "characteristics", "videoUrl", "model3dFile", "category", "catalogPlacements"];
 
 export default async function handler(req, res) {
   const { method } = req;
   if (method === "DELETE") {
     await handleDeleteRequest(req, res);
     return;
+  }
+
+  if ((method === "POST" || method === "PUT") &&
+    req.body?.catalogPlacements !== undefined &&
+    !validCatalogPlacements(req.body.catalogPlacements)) {
+    return res.status(400).json({ message: "Некоректні розділи каталогу." });
   }
 
   await mongooseConnect();
@@ -60,6 +67,7 @@ async function handlePostRequest(req, res) {
       videoUrl,
       model3dFile,
       category,
+      catalogPlacements,
     } = req.body;
 
     const product = new Product({
@@ -74,6 +82,7 @@ async function handlePostRequest(req, res) {
       videoUrl,
       model3dFile,
       category,
+      catalogPlacements,
     });
 
     await product.save();

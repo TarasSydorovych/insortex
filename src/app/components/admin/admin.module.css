@@ -245,6 +245,33 @@
   font-size: .84rem;
   font-weight: 800;
 }
+.theme .fieldHelp { margin-top: .45rem; color: var(--admin-muted); font-size: .82rem; }
+.placementList { display: flex; flex-wrap: wrap; gap: .4rem; margin: .65rem 0 0; padding: 0; list-style: none; }
+.placementList li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline-start: .65rem;
+  border: 1px solid var(--admin-line);
+  border-radius: .55rem;
+  background: var(--admin-tint);
+  font-size: .82rem;
+}
+.placementList span { overflow-wrap: anywhere; }
+.placementList button {
+  display: grid;
+  flex: 0 0 2.75rem;
+  align-self: stretch;
+  min-height: 2.75rem;
+  place-items: center;
+  border: 0;
+  border-radius: .5rem;
+  color: var(--admin-action);
+  background: transparent;
+  cursor: pointer;
+}
+.placementList button:hover:not(:disabled) { background: #dce8f1; }
 .formActions {
   display: flex;
   justify-content: flex-end;

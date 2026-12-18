@@ -2,7 +2,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import Image from "next/image";
 import Link from "next/link";
 import { LuArrowRight } from "react-icons/lu";
-import { berryCategory, berryEquipment, berryGroups, berryPath, berryPaths, berryProducts } from "../../../../lib/berryCatalog";
+import { berryCategory, berryEquipment, berryGroups, berryPath, berryPaths } from "../../../../lib/berryCatalog";
 import { getCatalogData } from "../../../../lib/catalog";
 import { getPublications } from "../../../../lib/publications";
 import { catalogItems, imageUrls, localePath, pageMetadata, plainText } from "../../../../lib/seo";
@@ -13,6 +13,7 @@ import Header from "../../standartComponents/header";
 import Footer from "../../standartComponents/footer";
 import Breadcrumbs from "../Breadcrumbs";
 import CatalogBrowser from "../CatalogBrowser";
+import { equipmentProducts } from "../../main/homeRefresh/equipmentData";
 import catalogStyles from "../catalog.module.css";
 import BerryContactForm from "./BerryContactForm";
 import berryCopy from "./copy";
@@ -49,7 +50,8 @@ export default async function BerryCategoryPage({ lng, group }) {
   if (group) breadcrumbs.push({ name: content.name, path: localePath(lng, localizedPath) });
 
   const productSlugs = localizedSlugs(products, lng);
-  const visibleProducts = berryProducts(products, group).filter(product => productSlugs.has(String(product._id)));
+  const visibleProducts = equipmentProducts(products, berryCategory, group)
+    .filter(product => productSlugs.has(String(product._id)));
   const cards = visibleProducts.map(product => ({
     _id: product._id,
     path: localePath(lng, "/product/" + productSlugs.get(String(product._id))),
@@ -57,14 +59,17 @@ export default async function BerryCategoryPage({ lng, group }) {
     images: product.images,
     searchText: (product.name[lng] + " " + (plainText(product.shortDescription?.[lng]) ?? "")).toLocaleLowerCase(),
   }));
-  const productsById = new Map(products.map(product => [String(product._id), product]));
+  const productsById = new Map(visibleProducts.map(product => [String(product._id), product]));
   const selection = groupContent?.selection.rows.map(([task, models, criteria]) => ({
     task,
     criteria,
     machines: models.flatMap(key => {
       const id = berryEquipment[key];
-      const slug = productSlugs.get(id);
-      return slug ? [{ path: localePath(lng, "/product/" + slug), name: productsById.get(id).name[lng] }] : [];
+      const product = productsById.get(id);
+      return product ? [{
+        path: localePath(lng, "/product/" + productSlugs.get(id)),
+        name: product.name[lng],
+      }] : [];
     }),
   })).filter(row => row.machines.length) ?? [];
   const [checklistHeading, ...checklist] = groupContent?.checklist ?? [];

@@ -36,7 +36,7 @@ export function sitemapEntries({ products, categories, blogs, works }) {
     ...[undefined, ...berryGroups].flatMap(group => localizedEntries(berryPaths(group), berryCategory)),
     ...equipmentCategories.filter(category => category.id !== "berries").flatMap(category => (
       [undefined, ...(category.groups ?? [])]
-        .filter(group => equipmentCategoryHasContent(group ?? category, products, works))
+        .filter(group => equipmentCategoryHasContent(category, products, works, group))
         .flatMap(group => localizedEntries(equipmentCategoryPaths(category, group), { updatedAt: equipmentUpdatedOn }))
     )),
     ...categories.flatMap(record => localizedEntries(slugPaths("catalog", record, categories), record)),

@@ -404,6 +404,7 @@ import { useRouter } from "next/navigation";
 import styles from "../../../components/admin/styles/addStyle.module.css";
 import Swal from "sweetalert2";
 import AdminPageHeader from "../../../components/admin/AdminPageHeader";
+import ProductCatalogFields from "../../../components/admin/ProductCatalogFields";
 import admin from "../../../components/admin/admin.module.css";
 import { storage } from "../../../../lib/firebase";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
@@ -430,6 +431,7 @@ export default function AddProductPage() {
     videoUrl: "",
     model3dFile: null,
     category: "",
+    catalogPlacements: [],
   });
   const [categories, setCategories] = useState([]);
   const [imageUrls, setImageUrls] = useState([]);
@@ -514,6 +516,7 @@ export default function AddProductPage() {
         seodescriptions: formState.seodescriptions,
         videoUrl: formState.videoUrl,
         category: formState.category,
+        catalogPlacements: formState.catalogPlacements,
         images: imageUrls,
         characteristics: formState.characteristics,
       };
@@ -562,9 +565,6 @@ export default function AddProductPage() {
       }
 
       await axios.post("/api/products", data);
-      const productName = formState.name;
-
-      await axios.post("/api/updateSitemap", { productName });
       Swal.fire({
         icon: "success",
         title: "Продукт додано!",
@@ -682,6 +682,13 @@ export default function AddProductPage() {
             ))}
           </div>
         </section>
+        <ProductCatalogFields
+          categories={categories}
+          category={formState.category}
+          placements={formState.catalogPlacements}
+          onCategoryChange={category => setFormState(current => ({ ...current, category }))}
+          onPlacementsChange={catalogPlacements => setFormState(current => ({ ...current, catalogPlacements }))}
+        />
         <section className={admin.formSection}>
           <h2>SEO</h2>
           <div className={admin.fieldGrid}>
@@ -736,7 +743,7 @@ export default function AddProductPage() {
           </div>
         </section>
         <section className={admin.formSection}>
-          <h2>Зображення, категорія та відео</h2>
+          <h2>Зображення та відео</h2>
           <div className={admin.fieldGrid}>
             <div className={styles.formGroup}>
               <label className={styles.productLabel} htmlFor="product-images">
@@ -791,27 +798,6 @@ export default function AddProductPage() {
                   </button>
                 </div>
               )}
-            </div>
-
-            <div className={styles.formGroup}>
-              <label className={styles.productLabel} htmlFor="product-category">
-                Категорія
-              </label>
-              <select
-                id="product-category"
-                value={formState.category}
-                onChange={(e) =>
-                  setFormState({ ...formState, category: e.target.value })
-                }
-                required
-              >
-                <option value="">Оберіть категорію</option>
-                {categories.map((category) => (
-                  <option key={category._id} value={category._id}>
-                    {category.name.ua}
-                  </option>
-                ))}
-              </select>
             </div>
 
             <div className={styles.formGroup}>

@@ -8,7 +8,7 @@ import {
   LuContainer, LuFactory, LuLeaf, LuRecycle, LuSearch, LuSettings, LuSnail, LuWheat, LuX,
 } from "react-icons/lu";
 import { localizedSlugs } from "../../../../utils/transliterate";
-import { equipmentCategories, equipmentCategoryPath, equipmentProductIds } from "./equipmentData";
+import { equipmentCategories, equipmentCategoryPath, productPlacementNames } from "./equipmentData";
 import homeCopy from "./homeCopy";
 import styles from "./homeRefresh.module.css";
 
@@ -35,7 +35,13 @@ function localizedEquipment(records, lng) {
     const id = String(record._id);
     const slug = slugs.get(id);
     if (!slug) return [];
-    return [{ id, name: record.name[lng], href: `/${lng}/product/${slug}` }];
+    const name = record.name[lng];
+    return [{
+      id,
+      name,
+      href: `/${lng}/product/${slug}`,
+      keywords: [name, ...productPlacementNames(record, lng)].map(normalize).join(" "),
+    }];
   });
 }
 
@@ -47,16 +53,12 @@ function normalize(value) {
 }
 
 
-function findEquipment(products, query, categoryNames) {
+function findEquipment(products, query) {
   const normalized = normalize(query);
   const terms = normalized.split(" ").filter(term => term && !stopWords.has(term));
   if (!terms.length) return [];
 
-  return products.filter(({ id, name }) => {
-    const label = normalize(name);
-    const keywords = [label, ...(categoryNames.get(id) || [])].join(" ");
-    return terms.every(term => keywords.includes(term));
-  }).sort((left, right) => (
+  return products.filter(({ keywords }) => terms.every(term => keywords.includes(term))).sort((left, right) => (
     Number(normalize(right.name).startsWith(normalized)) -
     Number(normalize(left.name).startsWith(normalized))
   ));
@@ -64,19 +66,6 @@ function findEquipment(products, query, categoryNames) {
 
 export default function EquipmentCategories({ lng = "ua" }) {
   const copy = homeCopy(lng);
-  const categoryNames = useMemo(() => {
-    const names = new Map();
-    for (const category of equipmentCategories) {
-      for (const group of [category, ...(category.groups ?? [])]) {
-        for (const id of equipmentProductIds(group)) {
-          const keywords = names.get(id) || [];
-          keywords.push(normalize(group.names[lng]));
-          names.set(id, keywords);
-        }
-      }
-    }
-    return names;
-  }, [lng]);
   const [products, setProducts] = useState([]);
   const [catalogStatus, setCatalogStatus] = useState("catalogLoading");
   const [query, setQuery] = useState("");
@@ -88,7 +77,7 @@ export default function EquipmentCategories({ lng = "ua" }) {
   const suggestionsList = useRef(null);
   const trigger = useRef(null);
 
-  const matches = useMemo(() => findEquipment(products, query, categoryNames), [products, query, categoryNames]);
+  const matches = useMemo(() => findEquipment(products, query), [products, query]);
   const showSuggestions = suggestionsOpen && Boolean(query.trim());
   const catalogMessage = copy[catalogStatus];
 
@@ -151,7 +140,7 @@ export default function EquipmentCategories({ lng = "ua" }) {
   }
 
   const title = view ? `${copy.results} «${view.query}»` : "";
-  const results = view ? findEquipment(products, view.query, categoryNames) : [];
+  const results = view ? findEquipment(products, view.query) : [];
 
   return (
     <section id="equipment" className={styles.equipment} aria-label={copy.categoriesLabel}>

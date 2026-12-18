@@ -520,6 +520,8 @@ import { useRouter, useParams } from "next/navigation";
 import styles from "../../../../components/admin/styles/addStyle.module.css";
 import Swal from "sweetalert2";
 import AdminPageHeader from "../../../../components/admin/AdminPageHeader";
+import ProductCatalogFields from "../../../../components/admin/ProductCatalogFields";
+import { productCatalogPlacements } from "../../../../components/main/homeRefresh/equipmentData";
 import admin from "../../../../components/admin/admin.module.css";
 import { storage } from "../../../../../lib/firebase";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
@@ -536,7 +538,7 @@ const modules = {
 
 const languages = ["ua", "en", "ru", "pl"];
 const translatedFields = ["name", "shortDescription", "longDescription", "seotitle", "seodescriptions"];
-const otherFields = ["images", "characteristics", "videoUrl", "model3dFile", "category"];
+const otherFields = ["images", "characteristics", "videoUrl", "model3dFile", "category", "catalogPlacements"];
 
 function productChanges(original, draft) {
   const changes = {};
@@ -586,6 +588,7 @@ export default function EditProductPage() {
           images: product.images ?? [],
           characteristics: product.characteristics ?? [],
           category: product.category?._id ?? product.category ?? "",
+          catalogPlacements: productCatalogPlacements(product),
         };
         originalProduct.current = loaded;
         setCategories(categoriesResponse.data);
@@ -910,6 +913,14 @@ export default function EditProductPage() {
               ))}
             </div>
           </section>
+          <ProductCatalogFields
+            categories={categories}
+            category={formState.category}
+            placements={formState.catalogPlacements}
+            onCategoryChange={category => setFormState(current => ({ ...current, category }))}
+            onPlacementsChange={catalogPlacements => setFormState(current => ({ ...current, catalogPlacements }))}
+            disabled={saving}
+          />
           <section className={admin.formSection}>
             <h2>SEO</h2>
             <div className={admin.fieldGrid}>
@@ -954,7 +965,7 @@ export default function EditProductPage() {
             </div>
           </section>
           <section className={admin.formSection}>
-            <h2>Зображення, категорія та відео</h2>
+            <h2>Зображення та відео</h2>
             <div className={admin.fieldGrid}>
               <div className={styles.formGroup}>
                 <label className={styles.productLabel} htmlFor="product-images">
@@ -1024,32 +1035,6 @@ export default function EditProductPage() {
                     </button>
                   </div>
                 )}
-              </div>
-
-              <div className={styles.formGroup}>
-                <label
-                  className={styles.productLabel}
-                  htmlFor="product-category"
-                >
-                  Категорія
-                </label>
-                <select
-                  id="product-category"
-                  value={formState.category}
-                  disabled={saving}
-                  onChange={(e) => {
-                    const category = e.target.value;
-                    setFormState((current) => ({ ...current, category }));
-                  }}
-                  required
-                >
-                  <option value="">Оберіть категорію</option>
-                  {categories.map((category) => (
-                    <option key={category._id} value={category._id}>
-                      {category.name.ua}
-                    </option>
-                  ))}
-                </select>
               </div>
 
               <div className={styles.formGroup}>

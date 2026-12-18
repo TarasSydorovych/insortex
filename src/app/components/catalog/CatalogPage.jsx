@@ -1,5 +1,5 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { equipmentCategories, equipmentCategoryPath, equipmentProductIds } from "../main/homeRefresh/equipmentData";
+import { equipmentCategories, equipmentCategoryPath, equipmentProducts } from "../main/homeRefresh/equipmentData";
 import { categoryProducts, categoryTrail } from "../../../lib/catalog";
 import { catalogItems, plainText } from "../../../lib/seo";
 import { sieveGuide, sieveModels, vibratingSievesSlug, walnutEquipmentCopy } from "../../../lib/catalogEquipmentCopy";
@@ -65,13 +65,12 @@ export default function CatalogPage({ categories, products, lng, t, selectedCate
     }];
   }) : [];
   const modelsById = new Map(models.map(model => [model.id, model]));
-  const visibleIds = new Set(visibleProducts.map(product => String(product._id)));
   const industryNavigation = equipmentCategories.map(category => ({
     id: category.id,
     name: category.names[lng],
     path: `/${lng}${equipmentCategoryPath(lng, category)}`,
     depth: 0,
-    count: equipmentProductIds(category).filter(id => visibleIds.has(id)).length,
+    count: equipmentProducts(visibleProducts, category).length,
   }));
   const typeNavigation = categories.filter(item => categorySlugs.has(String(item._id))).map(category => ({
     id: String(category._id),

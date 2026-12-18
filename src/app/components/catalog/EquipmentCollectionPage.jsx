@@ -19,7 +19,7 @@ import catalogStyles from "./catalog.module.css";
 import equipmentCollectionCopy from "./equipmentCollectionCopy";
 import {
   equipmentCategoryHasContent, equipmentCategoryPath, equipmentCategoryPaths,
-  equipmentProductIds, equipmentProjectIds,
+  equipmentProducts, equipmentProjectIds,
 } from "../main/homeRefresh/equipmentData";
 
 export async function equipmentCollectionMetadata(lng, category, group) {
@@ -34,7 +34,7 @@ export async function equipmentCollectionMetadata(lng, category, group) {
     paths: equipmentCategoryPaths(category, group),
     images: category.image ? [category.image] : undefined,
   });
-  if (!equipmentCategoryHasContent(selection, products, works)) {
+  if (!equipmentCategoryHasContent(category, products, works, group)) {
     metadata.robots = { index: false, follow: true };
   }
   return metadata;
@@ -61,10 +61,9 @@ export default async function EquipmentCollectionPage({ lng, category, group }) 
 
   const productSlugs = localizedSlugs(products, lng);
   const ukrainianSlugs = lng === "ua" ? productSlugs : localizedSlugs(products, "ua");
-  const byId = new Map(products.map(product => [String(product._id), product]));
-  const visibleProducts = equipmentProductIds(selection).flatMap(id => {
-    const product = byId.get(id);
-    if (!productSlugs.has(id) || !product) return [];
+  const visibleProducts = equipmentProducts(products, category, group).flatMap(product => {
+    const id = String(product._id);
+    if (!productSlugs.has(id)) return [];
     const correction = walnutEquipmentCopy(ukrainianSlugs.get(id), lng);
     return [correction ? { ...product, name: { ...product.name, [lng]: correction.name } } : product];
   });

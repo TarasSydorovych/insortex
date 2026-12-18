@@ -33,16 +33,7 @@ const bakeryTransportProject = "67c1fdc561558741e29db2f8";
 const leafCleaningProject = "673f5176b271561fafc018de";
 
 export const equipmentCategories = [
-  {
-    ...berryCategory,
-    id: "berries",
-    names: {
-      ua: "Обладнання для переробки ягід",
-      en: "Berry processing equipment",
-      pl: "Maszyny do przetwórstwa owoców jagodowych",
-      ru: "Оборудование для переработки ягод",
-    },
-  },
+  berryCategory,
   {
     id: "vegetables",
     names: {
@@ -60,6 +51,7 @@ export const equipmentCategories = [
     image: "/static/home-refresh/vegetables-v2.jpg",
     groups: [
       {
+        id: "vegetables",
         names: {
           ua: "Обладнання для овочів",
           en: "Vegetable processing equipment",
@@ -76,6 +68,7 @@ export const equipmentCategories = [
         caseIds: [produceWashingProject],
       },
       {
+        id: "mushrooms",
         names: {
           ua: "Обладнання для грибів",
           en: "Mushroom processing equipment",
@@ -129,6 +122,7 @@ export const equipmentCategories = [
     productIds: [equipment.containerConveyor],
     groups: [
       {
+        id: "spices",
         names: {
           ua: "Обладнання для спецій",
           en: "Spice processing equipment",
@@ -139,6 +133,7 @@ export const equipmentCategories = [
         productIds: [equipment.bayLeafLine],
       },
       {
+        id: "dairy",
         names: {
           ua: "Обладнання для молочної продукції",
           en: "Dairy processing equipment",
@@ -148,6 +143,7 @@ export const equipmentCategories = [
         slugs: { ua: "molochna-produktsiya", en: "dairy", pl: "nabial", ru: "molochnaya-produktsiya" },
       },
       {
+        id: "bakery",
         names: {
           ua: "Виробництво хліба",
           en: "Bakery equipment",
@@ -299,11 +295,79 @@ export function equipmentCategoryPaths(category, group) {
   ]));
 }
 
-export function equipmentProductIds(category) {
+function originalProductOrder(category) {
   return [...new Set([
     ...(category.productIds ?? []),
     ...(category.groups ?? []).flatMap(group => group.productIds ?? []),
   ])];
+}
+
+export function catalogPlacementKey(category, group) {
+  return group ? `${category.id}/${group.id}` : category.id;
+}
+
+const placementKeys = new Set();
+const originalPlacements = new Map();
+
+function rememberPlacement(id, key) {
+  const placements = originalPlacements.get(id) ?? [];
+  placements.push(key);
+  originalPlacements.set(id, placements);
+}
+
+// Older products use these placements until an editor explicitly saves a selection.
+for (const category of equipmentCategories) {
+  placementKeys.add(category.id);
+  const productsInGroups = new Set();
+  for (const group of category.groups ?? []) {
+    const key = catalogPlacementKey(category, group);
+    placementKeys.add(key);
+    for (const id of group.productIds ?? []) {
+      productsInGroups.add(id);
+      rememberPlacement(id, key);
+    }
+  }
+  for (const id of category.productIds ?? []) {
+    if (!productsInGroups.has(id)) rememberPlacement(id, category.id);
+  }
+}
+
+export function validCatalogPlacements(value) {
+  return Array.isArray(value) &&
+    value.length <= placementKeys.size &&
+    value.every(key => placementKeys.has(key)) &&
+    new Set(value).size === value.length;
+}
+
+export function productCatalogPlacements(product) {
+  return product.catalogPlacements ?? originalPlacements.get(String(product._id)) ?? [];
+}
+
+export function productPlacementNames(product, lng) {
+  const keys = new Set(productCatalogPlacements(product));
+  return equipmentCategories.flatMap(category => {
+    const groups = (category.groups ?? []).filter(group => keys.has(catalogPlacementKey(category, group)));
+    return keys.has(category.id) || groups.length
+      ? [category.names[lng], ...groups.map(group => group.names[lng])]
+      : [];
+  });
+}
+
+export function equipmentProducts(products, category, group) {
+  const keys = new Set([
+    catalogPlacementKey(category, group),
+    ...(!group ? (category.groups ?? []).map(child => catalogPlacementKey(category, child)) : []),
+  ]);
+  const matching = new Map(products
+    .filter(product => productCatalogPlacements(product).some(key => keys.has(key)))
+    .map(product => [String(product._id), product]));
+  const ordered = originalProductOrder(group ?? category).flatMap(id => {
+    const product = matching.get(id);
+    if (!product) return [];
+    matching.delete(id);
+    return [product];
+  });
+  return [...ordered, ...matching.values()];
 }
 
 export function equipmentProjectIds(category) {
@@ -313,9 +377,8 @@ export function equipmentProjectIds(category) {
   ])];
 }
 
-export function equipmentCategoryHasContent(category, products, works) {
-  const productIds = equipmentProductIds(category);
-  const caseIds = equipmentProjectIds(category);
-  return products.some(product => productIds.includes(String(product._id))) ||
+export function equipmentCategoryHasContent(category, products, works, group) {
+  const caseIds = equipmentProjectIds(group ?? category);
+  return equipmentProducts(products, category, group).length > 0 ||
     works.some(project => caseIds.includes(String(project._id)));
 }

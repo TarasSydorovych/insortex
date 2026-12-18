@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export default async function sitemap() {
   await mongooseConnect();
   const [products, categories, blogs, works] = await Promise.all([
-    Product.find(publishedProductFilter).select("name updatedAt createdAt").lean(),
+    Product.find(publishedProductFilter).select("name catalogPlacements updatedAt createdAt").lean(),
     Category.find(publishedCategoryFilter).select("name updatedAt createdAt").lean(),
     Blog.find().select("translations updatedAt createdAt").lean(),
     Work.find().select("translations updatedAt createdAt").lean(),
