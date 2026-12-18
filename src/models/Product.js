@@ -64,6 +64,6 @@ const ProductSchema = new Schema({
 
   // Omitted on older records. An empty selection removes all collection placements.
   catalogPlacements: { type: [String], default: undefined },
-});
+}, { timestamps: true });
 
 export const Product = models?.Product || model("Product", ProductSchema);
