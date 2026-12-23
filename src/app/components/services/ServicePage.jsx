@@ -26,7 +26,7 @@ export default async function ServicePage({ lng, slug }) {
 
   return (
     <div className={styles.page}>
-      <StructuredData lng={lng} t={t} path={path} name={seo.title} description={seo.description} breadcrumbs={breadcrumbs} images={[service.heroImage.src]}
+      <StructuredData lng={lng} t={t} path={path} name={seo.title} description={seo.description} breadcrumbs={breadcrumbs} images={[service.image.src]}
         entity={{ "@type": "Service", name: service.heading, description: service.intro, serviceType: service.name, provider: organizationReference, areaServed: { "@type": "Country", name: "Ukraine" } }} />
       <Header t={t} lng={lng} />
       <main className={styles.container}>
@@ -40,9 +40,9 @@ export default async function ServicePage({ lng, slug }) {
           </div>
           <div className={styles.heroMedia}>
             <Image
-              src={service.heroImage}
+              src={service.image}
               alt={service.name}
-              style={{ objectFit: service.heroFit, objectPosition: service.heroPosition }}
+              style={{ objectFit: "cover", objectPosition: service.imagePosition }}
               sizes="(max-width: 900px) 96vw, 49vw"
               priority
               placeholder="blur"
